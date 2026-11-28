@@ -51,24 +51,24 @@ export function FloorSettingsModal({ isOpen, onClose, onSave, currentSettings }:
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[85vh] overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#16231f]/45 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-3xl max-h-[85vh] overflow-hidden rounded-3xl border border-white/70 bg-white shadow-[0_28px_90px_-28px_rgba(20,35,30,0.45)]">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200">
-          <h2 className="text-xl font-bold">Pengaturan</h2>
+        <div className="flex items-center justify-between border-b border-[#eee9e2] p-5 sm:p-6">
+          <h2 className="text-xl font-semibold tracking-tight text-gray-900">Pengaturan</h2>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="rounded-xl p-2 text-gray-500 transition-colors hover:bg-[#f5f2ec] hover:text-gray-900"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-gray-200">
+        <div className="flex overflow-x-auto border-b border-[#eee9e2]">
           <button
             onClick={() => setActiveTab("floor")}
-            className={`flex-1 px-6 py-3 text-sm font-medium transition-colors ${
+            className={`min-w-[7rem] flex-1 px-4 py-3 text-sm font-medium transition-colors ${
               activeTab === "floor"
                 ? "text-primary border-b-2 border-primary"
                 : "text-gray-600 hover:text-gray-800"
@@ -78,7 +78,7 @@ export function FloorSettingsModal({ isOpen, onClose, onSave, currentSettings }:
           </button>
           <button
             onClick={() => setActiveTab("color")}
-            className={`flex-1 px-6 py-3 text-sm font-medium transition-colors ${
+            className={`min-w-[7rem] flex-1 px-4 py-3 text-sm font-medium transition-colors ${
               activeTab === "color"
                 ? "text-primary border-b-2 border-primary"
                 : "text-gray-600 hover:text-gray-800"
@@ -88,7 +88,7 @@ export function FloorSettingsModal({ isOpen, onClose, onSave, currentSettings }:
           </button>
           <button
             onClick={() => setActiveTab("size")}
-            className={`flex-1 px-6 py-3 text-sm font-medium transition-colors ${
+            className={`min-w-[7rem] flex-1 px-4 py-3 text-sm font-medium transition-colors ${
               activeTab === "size"
                 ? "text-primary border-b-2 border-primary"
                 : "text-gray-600 hover:text-gray-800"
@@ -98,7 +98,7 @@ export function FloorSettingsModal({ isOpen, onClose, onSave, currentSettings }:
           </button>
           <button
             onClick={() => setActiveTab("background")}
-            className={`flex-1 px-6 py-3 text-sm font-medium transition-colors ${
+            className={`min-w-[7rem] flex-1 px-4 py-3 text-sm font-medium transition-colors ${
               activeTab === "background"
                 ? "text-primary border-b-2 border-primary"
                 : "text-gray-600 hover:text-gray-800"
@@ -109,7 +109,7 @@ export function FloorSettingsModal({ isOpen, onClose, onSave, currentSettings }:
         </div>
 
         {/* Content */}
-        <div className="p-6 overflow-y-auto max-h-[calc(85vh-200px)]">
+        <div className="max-h-[calc(85vh-200px)] overflow-y-auto p-5 sm:p-6">
           {activeTab === "floor" && (
             <div>
               <h3 className="text-lg font-semibold mb-4">Warna Lantai</h3>
@@ -218,7 +218,7 @@ export function FloorSettingsModal({ isOpen, onClose, onSave, currentSettings }:
         </div>
 
         {/* Footer */}
-        <div className="p-6 border-t border-gray-200">
+        <div className="border-t border-[#eee9e2] bg-[#faf9f6] p-5 sm:p-6">
           <Button onClick={handleSave} className="w-full" size="lg">
             SIMPAN
           </Button>

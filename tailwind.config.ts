@@ -28,12 +28,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "#F97316",
-        secondary: "#1F2937",
-        background: "#F9FAFB",
+        primary: "#B9653E",
+        secondary: "#1C302B",
+        background: "#F4F2ED",
         card: "#FFFFFF",
-        success: "#22C55E",
-        danger: "#EF4444",
+        success: "#4E7959",
+        danger: "#B84E45",
       },
     },
   },

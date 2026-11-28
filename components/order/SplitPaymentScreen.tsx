@@ -69,30 +69,30 @@ export function SplitPaymentScreen({
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#16231f]/45 p-4 backdrop-blur-sm animate-fadeIn"
       onClick={handleBackdropClick}
     >
       <div
-        className="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl animate-scaleIn flex flex-col"
+        className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/70 bg-white shadow-[0_28px_90px_-28px_rgba(20,35,30,0.45)] animate-scaleIn"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-6 border-b border-gray-200">
+        <div className="border-b border-[#eee9e2] p-5 sm:p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-2xl font-bold text-gray-900">Split Payment</h2>
-              <p className="text-sm text-gray-600 mt-1">Order {orderNumber}</p>
+              <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Split Payment</h2>
+              <p className="mt-1 text-sm text-gray-500">Order {orderNumber}</p>
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={onBack}
-                className="px-4 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm font-medium transition-colors"
+                className="h-10 rounded-xl bg-[#f5f2ec] px-4 text-sm font-medium text-gray-600 transition-colors hover:bg-[#ebe6dc]"
               >
                 Kembali
               </button>
               <button
                 onClick={onClose}
-                className="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f5f2ec] text-gray-500 transition-colors hover:bg-[#ebe6dc] hover:text-gray-900"
               >
                 <X className="w-5 h-5 text-gray-600" />
               </button>
@@ -109,7 +109,7 @@ export function SplitPaymentScreen({
                 {paidCount} dari {totalCount} sudah bayar
               </span>
             </div>
-            <div className="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+            <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#eee9e2]">
               <div
                 className="h-full bg-primary transition-all duration-500 ease-out"
                 style={{ width: `${progressPercentage}%` }}
@@ -119,15 +119,15 @@ export function SplitPaymentScreen({
         </div>
 
         {/* Payment Cards */}
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {splits.map((split, index) => (
               <div
                 key={split.id}
-                className={`rounded-xl p-5 border-2 transition-all ${
+                className={`rounded-2xl border p-4 transition-all sm:p-5 ${
                   split.isPaid
-                    ? "bg-green-50 border-green-200"
-                    : "bg-white border-gray-200 hover:border-gray-300"
+                    ? "border-emerald-200 bg-emerald-50/70"
+                    : "border-[#e9e4dc] bg-white hover:border-[#d3c8b9]"
                 }`}
               >
                 {/* Person Label & Amount */}
@@ -168,8 +168,8 @@ export function SplitPaymentScreen({
                             }
                             className={`flex items-center justify-center gap-2 h-10 rounded-lg border-2 text-sm font-medium transition-all ${
                               isSelected
-                                ? "bg-primary border-primary text-white"
-                                : "bg-white border-gray-200 text-gray-700 hover:border-gray-300"
+                                ? "border-primary bg-primary text-white"
+                                : "border-[#e4dfd6] bg-white text-gray-600 hover:border-[#d3c8b9]"
                             }`}
                           >
                             <Icon className="w-4 h-4" />
@@ -212,7 +212,7 @@ export function SplitPaymentScreen({
         </div>
 
         {/* Footer */}
-        <div className="p-6 border-t border-gray-200 bg-gray-50">
+        <div className="border-t border-[#eee9e2] bg-[#faf9f6] p-5 sm:p-6">
           <div className="flex items-center justify-between gap-4">
             <div>
               <p className="text-sm text-gray-600">Total Keseluruhan</p>

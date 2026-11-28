@@ -425,10 +425,10 @@ export function FloorCanvas({
       onPointerLeave={handlePointerUp}
       style={{
         cursor: isPanning ? "grabbing" : isEditMode ? "default" : "grab",
-        backgroundColor: isEditMode ? "#EFF6FF" : "#FFFFFF",
+        backgroundColor: isEditMode ? "#F7F5F0" : "#FBFAF7",
         backgroundImage: snapToGrid 
-          ? `radial-gradient(circle, #9CA3AF 1.5px, transparent 1.5px)` 
-          : `radial-gradient(circle, #E5E7EB 1px, transparent 1px)`,
+          ? `radial-gradient(circle, #C8BFB2 1.5px, transparent 1.5px)` 
+          : `radial-gradient(circle, #E7E1D8 1px, transparent 1px)`,
         backgroundSize: "20px 20px",
         touchAction: "none",
         userSelect: "none",

@@ -7,8 +7,12 @@
     @apply border-gray-200;
   }
   body {
-    @apply bg-background text-gray-900;
+    @apply bg-background text-gray-800 antialiased;
   }
+}
+
+::selection {
+  background: rgb(185 101 62 / 18%);
 }
 
 @layer utilities {

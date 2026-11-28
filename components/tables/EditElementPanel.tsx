@@ -4,6 +4,7 @@ import { FloorElement } from "@/lib/types";
 import { X, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useState, useEffect } from "react";
 
 interface EditElementPanelProps {
@@ -17,6 +18,7 @@ export function EditElementPanel({ element, onUpdate, onDelete, onClose }: EditE
   const [formData, setFormData] = useState({
     label: element.label || "",
   });
+  const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
 
   useEffect(() => {
     setFormData({
@@ -32,14 +34,7 @@ export function EditElementPanel({ element, onUpdate, onDelete, onClose }: EditE
   };
 
   const handleDelete = () => {
-    const elementName = element.type === "cashier" ? "Kasir" : 
-                       element.type === "wall" ? "Dinding" :
-                       element.type === "plant" ? "Tanaman" :
-                       element.type === "door" ? "Pintu" : "Label";
-    
-    if (confirm(`Hapus ${elementName}?`)) {
-      onDelete();
-    }
+    setShowDeleteConfirmation(true);
   };
 
   const getElementTypeName = () => {
@@ -54,10 +49,11 @@ export function EditElementPanel({ element, onUpdate, onDelete, onClose }: EditE
   };
 
   return (
-    <div className="fixed right-24 top-1/2 -translate-y-1/2 bg-white rounded-xl shadow-xl border border-gray-200 w-80 z-40">
+    <>
+    <div className="fixed left-[5.5rem] right-4 top-1/2 z-40 w-auto -translate-y-1/2 rounded-2xl border border-[#e7e1d8] bg-white shadow-[0_18px_48px_-30px_rgba(27,44,36,0.6)] sm:left-auto sm:right-24 sm:w-80">
       {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b border-gray-200">
-        <h3 className="font-semibold">Edit {getElementTypeName()}</h3>
+      <div className="flex items-center justify-between border-b border-[#eee9e2] p-4">
+        <h3 className="font-semibold tracking-tight text-gray-900">Edit {getElementTypeName()}</h3>
         <button
           onClick={onClose}
           className="p-1 hover:bg-gray-100 rounded transition-colors"
@@ -82,7 +78,7 @@ export function EditElementPanel({ element, onUpdate, onDelete, onClose }: EditE
           </div>
         )}
 
-        <div className="bg-gray-50 p-3 rounded-lg space-y-2">
+        <div className="space-y-2 rounded-xl border border-[#eee9e2] bg-[#faf9f6] p-3">
           <div className="flex justify-between text-sm">
             <span className="text-gray-600">Tipe:</span>
             <span className="font-medium">{getElementTypeName()}</span>
@@ -107,7 +103,7 @@ export function EditElementPanel({ element, onUpdate, onDelete, onClose }: EditE
       </div>
 
       {/* Actions */}
-      <div className="p-4 border-t border-gray-200 space-y-2">
+      <div className="space-y-2 border-t border-[#eee9e2] bg-[#faf9f6] p-4">
         {(element.type === "cashier" || element.type === "label") && (
           <Button
             onClick={handleSave}
@@ -126,5 +122,16 @@ export function EditElementPanel({ element, onUpdate, onDelete, onClose }: EditE
         </Button>
       </div>
     </div>
+    <ConfirmDialog
+      isOpen={showDeleteConfirmation}
+      title={`Hapus ${getElementTypeName().toLowerCase()}?`}
+      description={`Elemen ${getElementTypeName().toLowerCase()} akan dihapus dari denah.`}
+      onConfirm={() => {
+        setShowDeleteConfirmation(false);
+        onDelete();
+      }}
+      onClose={() => setShowDeleteConfirmation(false)}
+    />
+    </>
   );
 }

@@ -17,21 +17,31 @@ export default function CustomersPage() {
   );
 
   return (
-    <div className="p-6">
+    <div className="min-h-full p-5 sm:p-7">
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold mb-2">Customers</h1>
-          <p className="text-gray-600">Manage customer information</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+            Customer book
+          </p>
+          <h1 className="text-3xl font-semibold tracking-tight text-gray-900">
+            Customers
+          </h1>
+          <p className="mt-1 text-sm text-gray-500">
+            Riwayat dan informasi pelanggan restoran
+          </p>
         </div>
-        <Button>
+        <Button className="shadow-sm shadow-primary/15">
           <Plus className="w-4 h-4 mr-2" />
           Add Customer
         </Button>
       </div>
 
       {/* Search */}
-      <div className="mb-6">
+      <div className="mb-5 flex items-center justify-between gap-4 rounded-2xl border border-[#e9e4dc] bg-white p-3 shadow-sm shadow-black/[0.02]">
+        <p className="hidden pl-2 text-sm text-gray-500 sm:block">
+          {filteredCustomers.length} pelanggan terdaftar
+        </p>
         <div className="relative max-w-md">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
           <Input
@@ -45,57 +55,65 @@ export default function CustomersPage() {
       </div>
 
       {/* Customers Grid */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
         {filteredCustomers.map((customer) => (
           <div
             key={customer.id}
-            className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow"
+            className="group rounded-2xl border border-[#e9e4dc] bg-white p-5 shadow-[0_8px_24px_-22px_rgba(35,42,37,0.35)] transition duration-200 hover:-translate-y-0.5 hover:border-[#d8cfc3] hover:shadow-[0_18px_32px_-24px_rgba(35,42,37,0.35)]"
           >
             <div className="flex items-start gap-4">
               {/* Avatar */}
               <div
-                className={`w-16 h-16 rounded-full ${getAvatarColor(
+                className={`h-14 w-14 rounded-2xl ${getAvatarColor(
                   customer.name
-                )} flex items-center justify-center flex-shrink-0`}
+                )} flex flex-shrink-0 items-center justify-center shadow-sm`}
               >
-                <span className="text-white text-xl font-bold">
+                <span className="text-lg font-semibold text-white">
                   {getInitials(customer.name)}
                 </span>
               </div>
 
               {/* Info */}
               <div className="flex-1 min-w-0">
-                <h3 className="font-semibold text-lg mb-1">{customer.name}</h3>
+                <h3 className="mb-1 text-base font-semibold tracking-tight text-gray-900">
+                  {customer.name}
+                </h3>
                 
-                <div className="space-y-1 mb-3">
-                  <div className="flex items-center gap-2 text-sm text-gray-600">
-                    <Phone className="w-4 h-4" />
+                <div className="mb-4 space-y-1.5">
+                  <div className="flex items-center gap-2 text-sm text-gray-500">
+                    <Phone className="h-3.5 w-3.5 text-gray-400" />
                     <span>{customer.phone}</span>
                   </div>
                   {customer.email && (
-                    <div className="flex items-center gap-2 text-sm text-gray-600">
-                      <Mail className="w-4 h-4" />
+                    <div className="flex items-center gap-2 text-sm text-gray-500">
+                      <Mail className="h-3.5 w-3.5 text-gray-400" />
                       <span className="truncate">{customer.email}</span>
                     </div>
                   )}
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 pt-3 border-t border-gray-100">
+                <div className="grid grid-cols-2 gap-3 border-t border-[#eee9e2] pt-3">
                   <div>
-                    <p className="text-xs text-gray-500">Total Visits</p>
-                    <p className="font-semibold">{customer.totalVisits}</p>
+                    <p className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
+                      Visits
+                    </p>
+                    <p className="mt-1 font-semibold text-gray-800">
+                      {customer.totalVisits}
+                    </p>
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500">Total Spent</p>
-                    <p className="font-semibold text-primary">
+                    <p className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
+                      Total spent
+                    </p>
+                    <p className="mt-1 font-semibold text-primary">
                       {formatCurrency(customer.totalSpent)}
                     </p>
                   </div>
                 </div>
 
                 {customer.lastVisit && (
-                  <div className="flex items-center gap-2 text-xs text-gray-500 mt-3">
-                    <Calendar className="w-3 h-3" />
+                  <div className="mt-3 flex items-center gap-2 text-xs text-gray-400">
+                    <Calendar className="h-3.5 w-3.5" />
                     <span>Last visit: {formatDate(customer.lastVisit)}</span>
                   </div>
                 )}
@@ -106,7 +124,7 @@ export default function CustomersPage() {
       </div>
 
       {filteredCustomers.length === 0 && (
-        <div className="text-center py-12 text-gray-400">
+        <div className="rounded-2xl border border-dashed border-[#d9d3ca] bg-white/70 py-16 text-center text-gray-400">
           <p>No customers found</p>
         </div>
       )}

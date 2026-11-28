@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Search, Wifi, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,6 +26,13 @@ export default function HomePage() {
   const [selectedMenuItem, setSelectedMenuItem] = useState<MenuItem | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isTableModalOpen, setIsTableModalOpen] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!toastMessage) return;
+    const timeout = window.setTimeout(() => setToastMessage(null), 3000);
+    return () => window.clearTimeout(timeout);
+  }, [toastMessage]);
 
   // Split Bill states
   const [showSplitBillModal, setShowSplitBillModal] = useState(false);
@@ -124,12 +131,12 @@ export default function HomePage() {
   const handleProceed = () => {
     if (orderItems.length === 0) return;
     // Navigate to payment or create order
-    alert("Proceeding to payment...");
+    setToastMessage("Proceeding to payment...");
   };
 
   const handleHoldOrder = () => {
     if (orderItems.length === 0) return;
-    alert("Order held successfully!");
+    setToastMessage("Order held successfully!");
     setOrderItems([]);
   };
 
@@ -151,7 +158,7 @@ export default function HomePage() {
 
   const handleCompleteSplitPayment = (completedSplits: SplitPerson[]) => {
     // In real app: save order with split bill data
-    alert("Split payment completed!");
+    setToastMessage("Split payment completed!");
     console.log("Completed splits:", completedSplits);
     setShowSplitPaymentScreen(false);
     setSplitData(null);
@@ -170,7 +177,7 @@ export default function HomePage() {
 
   const handleConfirmMerge = (targetOrderId: string) => {
     // In real app: merge orders in backend
-    alert(`Merging with order ${targetOrderId}`);
+    setToastMessage(`Merging with order ${targetOrderId}`);
     setShowMergeBillModal(false);
   };
 
@@ -199,15 +206,22 @@ export default function HomePage() {
   }
 
   return (
-    <div className="flex">
+    <div className="flex min-h-screen flex-col bg-background xl:flex-row">
       {/* Main Content */}
-      <div className="flex-1 mr-[480px]">
+      <div className="mr-0 min-w-0 flex-1 bg-background xl:mr-[480px]">
         {/* Top Bar */}
-        <div className="bg-white border-b border-gray-200 px-6 py-4">
-          <div className="flex items-center justify-between">
-            <h1 className="text-xl font-bold">{RESTAURANT_NAME}</h1>
+        <div className="border-b border-[#e7e1d8] bg-white px-4 py-4 sm:px-6">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
+                Restaurant POS
+              </p>
+              <h1 className="mt-0.5 text-lg font-semibold tracking-tight text-gray-900">
+                {RESTAURANT_NAME}
+              </h1>
+            </div>
             
-            <div className="flex-1 max-w-md mx-8">
+            <div className="mx-0 w-full max-w-none flex-1 lg:mx-8 lg:max-w-md">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                 <Input
@@ -220,13 +234,17 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-4">
-              <Wifi className="w-5 h-5 text-success" />
+            <div className="flex items-center justify-between gap-4 lg:justify-end">
+              <div className="hidden items-center gap-2 text-xs font-medium text-success sm:flex">
+                <Wifi className="h-4 w-4" />
+                Online
+              </div>
               <Button 
                 size="lg"
                 onClick={() => setIsTableModalOpen(true)}
+                className="shadow-sm shadow-primary/15"
               >
-                {selectedTableData ? selectedTableData.name : "Select Table"}
+                {selectedTableData ? selectedTableData.name : "Pilih Meja"}
                 <ChevronRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
@@ -234,17 +252,17 @@ export default function HomePage() {
         </div>
 
         {/* Category Tabs */}
-        <div className="bg-white border-b border-gray-200 px-6 py-3">
+        <div className="border-b border-[#e7e1d8] bg-white px-4 py-3 sm:px-6">
           <div className="flex gap-2 overflow-x-auto scrollbar-hide">
             {CATEGORIES.map((category) => (
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
                 className={cn(
-                  "px-6 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors",
+                  "rounded-xl px-5 py-2 text-sm font-medium whitespace-nowrap transition-colors",
                   selectedCategory === category
-                    ? "bg-primary text-white"
-                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    ? "bg-secondary text-white"
+                    : "bg-[#f5f2ec] text-gray-600 hover:bg-[#ebe6dc] hover:text-gray-900"
                 )}
               >
                 {category}
@@ -254,13 +272,13 @@ export default function HomePage() {
         </div>
 
         {/* Menu Grid */}
-        <div className="p-6">
-          <div className="grid grid-cols-3 gap-4">
+        <div className="p-4 sm:p-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
             {filteredItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => handleItemClick(item)}
-                className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-200 text-left group border border-gray-100 hover:border-primary/20"
+                className="group overflow-hidden rounded-2xl border border-[#e7e1d8] bg-white text-left shadow-[0_8px_24px_-22px_rgba(35,42,37,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d7cfc2] hover:shadow-[0_18px_32px_-24px_rgba(35,42,37,0.45)]"
               >
                 {/* Image */}
                 <div className="relative w-full aspect-square overflow-hidden bg-gray-100">
@@ -288,10 +306,10 @@ export default function HomePage() {
 
                 {/* Item Info */}
                 <div className="p-4">
-                  <h3 className="font-semibold text-sm mb-1 line-clamp-2 group-hover:text-primary transition-colors min-h-[2.5rem]">
+                  <h3 className="mb-1 min-h-[2.5rem] line-clamp-2 text-sm font-semibold tracking-tight text-gray-800 transition-colors group-hover:text-primary">
                     {item.name}
                   </h3>
-                  <p className="text-primary font-bold text-base">
+                  <p className="text-base font-semibold text-primary">
                     {formatCurrency(item.price)}
                   </p>
                 </div>
@@ -300,8 +318,9 @@ export default function HomePage() {
           </div>
 
           {filteredItems.length === 0 && (
-            <div className="text-center py-12 text-gray-400">
-              <p>No items found</p>
+            <div className="rounded-2xl border border-dashed border-[#d9d3ca] bg-white/70 py-16 text-center text-gray-500">
+              <p className="font-medium">Menu tidak ditemukan</p>
+              <p className="mt-1 text-sm text-gray-400">Coba kata kunci atau kategori lain.</p>
             </div>
           )}
         </div>
@@ -314,7 +333,7 @@ export default function HomePage() {
         onUpdateDiscount={handleUpdateDiscount}
         onUpdateNotes={handleUpdateNotes}
         onRemoveItem={handleRemoveItem}
-        onAddCustomer={() => alert("Add customer modal")}
+        onAddCustomer={() => setToastMessage("Add customer modal")}
         onProceed={handleProceed}
         onHoldOrder={handleHoldOrder}
         onSplitBill={handleSplitBill}
@@ -365,51 +384,63 @@ export default function HomePage() {
 
       {/* Table Selection Modal */}
       {isTableModalOpen && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[80vh] overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#16231f]/45 p-4 backdrop-blur-sm">
+          <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/70 bg-white shadow-[0_28px_90px_-28px_rgba(20,35,30,0.45)]">
             {/* Header */}
-            <div className="flex items-center justify-between p-6 border-b border-gray-200">
-              <h2 className="text-xl font-bold">Pilih Meja</h2>
+            <div className="flex items-center justify-between border-b border-[#eee9e2] p-5 sm:p-6">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">Dine in</p>
+                <h2 className="mt-1 text-xl font-semibold tracking-tight text-gray-900">Pilih Meja</h2>
+              </div>
               <button
                 onClick={() => setIsTableModalOpen(false)}
-                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                className="rounded-xl p-2 text-gray-500 transition hover:bg-[#f4f2ed] hover:text-gray-900"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Table Grid */}
-            <div className="p-6 overflow-y-auto max-h-[calc(80vh-88px)]">
+            <div className="overflow-y-auto p-5 sm:p-6">
               {availableTables.length === 0 ? (
                 <div className="text-center py-12 text-gray-400">
                   <p>Tidak ada meja tersedia</p>
                 </div>
               ) : (
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
                   {availableTables.map((table) => (
                     <button
                       key={table.id}
                       onClick={() => handleSelectTable(table.id)}
                       className={cn(
-                        "p-6 rounded-xl border-2 transition-all hover:shadow-lg",
+                        "rounded-2xl border p-4 text-left transition-all hover:-translate-y-0.5 hover:shadow-md sm:p-5",
                         selectedTable === table.id
-                          ? "border-primary bg-primary/5"
-                          : "border-gray-200 hover:border-primary/50"
+                          ? "border-primary bg-[#f8eee8]"
+                          : "border-[#e8e2d9] bg-[#fcfbf9] hover:border-[#d5c7b8]"
                       )}
                     >
-                      <div className="text-center">
-                        <div className="text-2xl font-bold text-gray-800 mb-1">
+                      <div>
+                        <div className="mb-1 text-2xl font-semibold tracking-tight text-gray-900">
                           {table.name}
                         </div>
-                        <div className="text-sm text-gray-500 mb-2">
-                          Kapasitas: {table.capacity} orang
+                        <div className="mb-3 text-xs text-gray-500">
+                          {table.capacity} kursi
                         </div>
-                        <div className="text-xs text-gray-400">
+                        <div className="text-[11px] font-medium text-primary">
                           {table.section}
                         </div>
                       </div>
                     </button>
                   ))}
+                </div>
+              )}
+
+              {toastMessage && (
+                <div
+                  role="status"
+                  className="fixed bottom-6 left-1/2 z-[80] -translate-x-1/2 rounded-2xl border border-white/10 bg-secondary px-5 py-3 text-sm font-medium text-white shadow-xl"
+                >
+                  {toastMessage}
                 </div>
               )}
             </div>

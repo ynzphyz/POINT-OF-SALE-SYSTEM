@@ -1,6 +1,6 @@
 "use client";
 
-import { TrendingUp, ShoppingBag, DollarSign, Star } from "lucide-react";
+import { TrendingUp, ShoppingBag, DollarSign, Star, BarChart3 } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
 
 export default function ReportsPage() {
@@ -13,19 +13,26 @@ export default function ReportsPage() {
   };
 
   return (
-    <div className="p-6">
+    <div className="min-h-full p-5 sm:p-7">
       {/* Header */}
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold mb-2">Reports</h1>
-        <p className="text-gray-600">Sales analytics and insights</p>
+      <div className="mb-7">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+          Business overview
+        </p>
+        <h1 className="text-3xl font-semibold tracking-tight text-gray-900">
+          Reports
+        </h1>
+        <p className="mt-1 text-sm text-gray-500">
+          Ringkasan performa penjualan restoran
+        </p>
       </div>
 
       {/* Date Range Selector */}
-      <div className="flex gap-2 mb-6">
+      <div className="mb-5 inline-flex flex-wrap gap-1 rounded-2xl border border-[#e9e4dc] bg-white p-1.5 shadow-sm shadow-black/[0.02]">
         {["Today", "Week", "Month", "Custom"].map((period) => (
           <button
             key={period}
-            className="px-4 py-2 rounded-lg text-sm font-medium bg-white hover:bg-gray-50 transition-colors"
+            className="rounded-xl px-4 py-2 text-sm font-medium text-gray-500 transition-colors hover:bg-[#f5f2ec] hover:text-gray-900"
           >
             {period}
           </button>
@@ -33,65 +40,71 @@ export default function ReportsPage() {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-4 gap-4 mb-6">
-        <div className="bg-white rounded-xl p-6 shadow-sm">
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+        <div className="rounded-2xl border border-[#e9e4dc] bg-white p-5 shadow-sm shadow-black/[0.02]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-gray-600 text-sm">Total Sales</span>
-            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
-              <DollarSign className="w-5 h-5 text-primary" />
+            <span className="text-sm text-gray-500">Total Sales</span>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f7eee8]">
+              <DollarSign className="h-5 w-5 text-primary" />
             </div>
           </div>
-          <p className="text-2xl font-bold">{formatCurrency(stats.totalSales)}</p>
-          <p className="text-sm text-success mt-1">+12.5% from last period</p>
+          <p className="text-2xl font-semibold tracking-tight text-gray-900">{formatCurrency(stats.totalSales)}</p>
+          <p className="mt-1 text-xs font-medium text-success">+12.5% from last period</p>
         </div>
 
-        <div className="bg-white rounded-xl p-6 shadow-sm">
+        <div className="rounded-2xl border border-[#e9e4dc] bg-white p-5 shadow-sm shadow-black/[0.02]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-gray-600 text-sm">Total Orders</span>
-            <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-              <ShoppingBag className="w-5 h-5 text-blue-600" />
+            <span className="text-sm text-gray-500">Total Orders</span>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100">
+              <ShoppingBag className="h-5 w-5 text-slate-600" />
             </div>
           </div>
-          <p className="text-2xl font-bold">{stats.totalOrders}</p>
-          <p className="text-sm text-success mt-1">+8.3% from last period</p>
+          <p className="text-2xl font-semibold tracking-tight text-gray-900">{stats.totalOrders}</p>
+          <p className="mt-1 text-xs font-medium text-success">+8.3% from last period</p>
         </div>
 
-        <div className="bg-white rounded-xl p-6 shadow-sm">
+        <div className="rounded-2xl border border-[#e9e4dc] bg-white p-5 shadow-sm shadow-black/[0.02]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-gray-600 text-sm">Average Order</span>
-            <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-              <TrendingUp className="w-5 h-5 text-purple-600" />
+            <span className="text-sm text-gray-500">Average Order</span>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50">
+              <TrendingUp className="h-5 w-5 text-emerald-700" />
             </div>
           </div>
-          <p className="text-2xl font-bold">{formatCurrency(stats.avgOrder)}</p>
-          <p className="text-sm text-success mt-1">+5.2% from last period</p>
+          <p className="text-2xl font-semibold tracking-tight text-gray-900">{formatCurrency(stats.avgOrder)}</p>
+          <p className="mt-1 text-xs font-medium text-success">+5.2% from last period</p>
         </div>
 
-        <div className="bg-white rounded-xl p-6 shadow-sm">
+        <div className="rounded-2xl border border-[#e9e4dc] bg-white p-5 shadow-sm shadow-black/[0.02]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-gray-600 text-sm">Best Seller</span>
-            <div className="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center">
-              <Star className="w-5 h-5 text-yellow-600" />
+            <span className="text-sm text-gray-500">Best Seller</span>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50">
+              <Star className="h-5 w-5 text-amber-700" />
             </div>
           </div>
-          <p className="text-xl font-bold">{stats.bestSeller}</p>
-          <p className="text-sm text-gray-500 mt-1">85 orders</p>
+          <p className="text-xl font-semibold tracking-tight text-gray-900">{stats.bestSeller}</p>
+          <p className="mt-1 text-xs text-gray-500">85 orders</p>
         </div>
       </div>
 
       {/* Charts Placeholder */}
-      <div className="grid grid-cols-2 gap-4">
-        <div className="bg-white rounded-xl p-6 shadow-sm">
-          <h3 className="font-semibold mb-4">Sales Trend</h3>
-          <div className="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
-            <p className="text-gray-400">Chart placeholder</p>
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        <div className="rounded-2xl border border-[#e9e4dc] bg-white p-5 shadow-sm shadow-black/[0.02]">
+          <h3 className="font-semibold tracking-tight text-gray-900">Sales Trend</h3>
+          <p className="mt-1 text-xs text-gray-500">Performa penjualan dari waktu ke waktu</p>
+          <div className="mt-5 flex h-64 flex-col items-center justify-center rounded-xl border border-dashed border-[#ddd7cd] bg-[#faf9f6] text-center">
+            <BarChart3 className="mb-2 h-7 w-7 text-[#b8afa3]" />
+            <p className="text-sm font-medium text-gray-500">Data grafik belum tersedia</p>
+            <p className="mt-1 text-xs text-gray-400">Grafik akan tampil saat data penjualan terhubung</p>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-6 shadow-sm">
-          <h3 className="font-semibold mb-4">Category Breakdown</h3>
-          <div className="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
-            <p className="text-gray-400">Chart placeholder</p>
+        <div className="rounded-2xl border border-[#e9e4dc] bg-white p-5 shadow-sm shadow-black/[0.02]">
+          <h3 className="font-semibold tracking-tight text-gray-900">Category Breakdown</h3>
+          <p className="mt-1 text-xs text-gray-500">Kontribusi tiap kategori terhadap penjualan</p>
+          <div className="mt-5 flex h-64 flex-col items-center justify-center rounded-xl border border-dashed border-[#ddd7cd] bg-[#faf9f6] text-center">
+            <BarChart3 className="mb-2 h-7 w-7 text-[#b8afa3]" />
+            <p className="text-sm font-medium text-gray-500">Data kategori belum tersedia</p>
+            <p className="mt-1 text-xs text-gray-400">Ringkasan kategori akan tampil di sini</p>
           </div>
         </div>
       </div>

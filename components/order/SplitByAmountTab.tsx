@@ -49,7 +49,7 @@ export function SplitByAmountTab({ total, onProceed }: SplitByAmountTabProps) {
   return (
     <div className="p-6 space-y-6">
       {/* Total Tagihan */}
-      <div className="bg-gradient-to-br from-primary/5 to-primary/10 rounded-2xl p-6 border border-primary/20">
+      <div className="rounded-2xl border border-[#e7d2c5] bg-[#faf3ee] p-5">
         <p className="text-sm text-gray-600 mb-2">Total Tagihan</p>
         <p className="text-4xl font-bold text-primary">{formatCurrency(total)}</p>
       </div>
@@ -63,19 +63,19 @@ export function SplitByAmountTab({ total, onProceed }: SplitByAmountTabProps) {
           <button
             onClick={handleDecrement}
             disabled={numPeople <= 2}
-            className="w-14 h-14 rounded-xl bg-gray-100 hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center transition-colors"
+            className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#e7e1d8] bg-white text-gray-600 transition-colors hover:bg-[#f5f2ec] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Minus className="w-6 h-6" />
           </button>
 
-          <div className="w-24 h-14 rounded-xl bg-white border-2 border-primary flex items-center justify-center">
-            <span className="text-3xl font-bold text-gray-900">{numPeople}</span>
+          <div className="flex h-12 w-24 items-center justify-center rounded-xl border border-[#e7d2c5] bg-[#faf3ee]">
+            <span className="text-2xl font-semibold text-gray-900">{numPeople}</span>
           </div>
 
           <button
             onClick={handleIncrement}
             disabled={numPeople >= 10}
-            className="w-14 h-14 rounded-xl bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center transition-colors text-white"
+            className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-white transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Plus className="w-6 h-6" />
           </button>
@@ -83,7 +83,7 @@ export function SplitByAmountTab({ total, onProceed }: SplitByAmountTabProps) {
       </div>
 
       {/* Live Calculation */}
-      <div className="bg-gray-50 rounded-xl p-5 space-y-3">
+      <div className="space-y-3 rounded-2xl border border-[#eee9e2] bg-[#faf9f6] p-4">
         <div className="flex justify-between items-center">
           <span className="text-gray-600">Masing-masing membayar:</span>
           <span className="text-2xl font-bold text-gray-900">
@@ -108,7 +108,7 @@ export function SplitByAmountTab({ total, onProceed }: SplitByAmountTabProps) {
       </div>
 
       {/* Breakdown Preview */}
-      <div className="bg-white border border-gray-200 rounded-xl p-4">
+      <div className="rounded-2xl border border-[#e9e4dc] bg-white p-4">
         <p className="text-sm font-semibold text-gray-700 mb-3">Rincian Pembayaran:</p>
         <div className="space-y-2">
           {Array.from({ length: numPeople }).map((_, index) => (
@@ -128,7 +128,7 @@ export function SplitByAmountTab({ total, onProceed }: SplitByAmountTabProps) {
       {/* Proceed Button */}
       <Button
         onClick={handleProceed}
-        className="w-full h-12 text-base font-semibold shadow-lg"
+        className="h-11 w-full text-sm font-semibold shadow-sm shadow-primary/15"
       >
         Lanjut ke Pembayaran
       </Button>
