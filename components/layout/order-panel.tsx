@@ -96,14 +96,14 @@ function SwipeableItem({
       <div className="absolute right-0 top-0 bottom-0 flex">
         <button
           onClick={onEditClick}
-          className="w-[70px] bg-primary hover:bg-primary/90 text-white flex flex-col items-center justify-center gap-1 transition-colors"
+          className="flex w-[70px] flex-col items-center justify-center gap-1 bg-primary text-white transition-colors hover:bg-primary/90"
         >
           <Edit2 className="w-5 h-5" />
           <span className="text-xs font-medium">Edit</span>
         </button>
         <button
           onClick={onRemoveClick}
-          className="w-[70px] bg-red-500 hover:bg-red-600 text-white flex flex-col items-center justify-center gap-1 transition-colors"
+          className="flex w-[70px] flex-col items-center justify-center gap-1 bg-rose-700 text-white transition-colors hover:bg-rose-800"
         >
           <Trash2 className="w-5 h-5" />
           <span className="text-xs font-medium">Hapus</span>
@@ -121,7 +121,7 @@ function SwipeableItem({
           transition: isDragging ? "none" : "transform 0.3s ease-out",
           touchAction: "pan-y",
         }}
-        className="bg-gray-50 rounded-lg p-3 hover:bg-gray-100 transition-colors cursor-grab active:cursor-grabbing"
+        className="cursor-grab rounded-xl border border-[#eee9e2] bg-[#faf9f6] p-3 transition-colors hover:bg-[#f5f2ec] active:cursor-grabbing"
       >
         <div className="flex items-start justify-between mb-2">
           <div className="flex items-start gap-2 flex-1">
@@ -250,15 +250,15 @@ export function OrderPanel({
 
   return (
     <>
-      <div className="fixed right-0 top-0 h-screen w-[480px] bg-white border-l border-gray-200 flex flex-col shadow-2xl">
+      <div className="fixed right-0 top-0 z-20 flex h-screen w-[480px] flex-col border-l border-[#e4dfd6] bg-white shadow-[-12px_0_35px_-28px_rgba(30,40,33,0.45)]">
         {/* Header */}
-        <div className="p-4 border-b border-gray-200 bg-gray-50">
+        <div className="border-b border-[#eee9e2] bg-[#faf9f6] p-4">
           <div className="flex items-center justify-between mb-3">
             <Button
               onClick={onAddCustomer}
               variant="outline"
               size="sm"
-              className="flex-1 shadow-sm"
+              className="h-11 flex-1 shadow-sm"
             >
               <Plus className="w-4 h-4 mr-2" />
               {customerName || "Add Customer"}
@@ -266,17 +266,19 @@ export function OrderPanel({
             <div className="flex gap-1 ml-2">
               <button
                 onClick={() => setViewMode("grid")}
-                className={`p-2 rounded transition-colors ${
-                  viewMode === "grid" ? "bg-primary/10 text-primary" : "hover:bg-gray-100"
+                className={`rounded-lg p-2 transition-colors ${
+                  viewMode === "grid" ? "bg-[#f3e7df] text-primary" : "text-gray-400 hover:bg-[#f1eee8] hover:text-gray-800"
                 }`}
+                aria-label="Tampilan grid"
               >
                 <Grid3x3 className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setViewMode("list")}
-                className={`p-2 rounded transition-colors ${
-                  viewMode === "list" ? "bg-primary/10 text-primary" : "hover:bg-gray-100"
+                className={`rounded-lg p-2 transition-colors ${
+                  viewMode === "list" ? "bg-[#f3e7df] text-primary" : "text-gray-400 hover:bg-[#f1eee8] hover:text-gray-800"
                 }`}
+                aria-label="Tampilan daftar"
               >
                 <List className="w-4 h-4" />
               </button>
@@ -288,8 +290,11 @@ export function OrderPanel({
         <div className="flex-1 overflow-y-auto p-4">
           {items.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-gray-400">
-              <ShoppingCart className="w-16 h-16 mb-2" />
-              <p className="text-sm">No items in order</p>
+              <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#f5f2ec] text-[#a99f91]">
+                <ShoppingCart className="h-7 w-7" />
+              </div>
+              <p className="text-sm font-medium text-gray-500">Belum ada item</p>
+              <p className="mt-1 text-xs text-gray-400">Pilih menu untuk mulai membuat pesanan.</p>
             </div>
           ) : (
             <div className="space-y-2">
@@ -309,15 +314,15 @@ export function OrderPanel({
         </div>
 
         {/* Bottom Section */}
-        <div className="border-t border-gray-200 p-4">
+        <div className="border-t border-[#e9e4dc] bg-white p-4">
           {/* Tabs */}
-          <div className="flex gap-2 mb-4 text-sm">
+            <div className="mb-4 flex gap-1 rounded-xl bg-[#f5f2ec] p-1 text-xs sm:text-sm">
             <button
               onClick={() => setActiveTab("add")}
               className={`flex-1 py-2 ${
                 activeTab === "add"
-                  ? "text-primary border-b-2 border-primary"
-                  : "text-gray-500"
+                  ? "rounded-lg bg-white text-primary shadow-sm"
+                  : "rounded-lg text-gray-500 hover:text-gray-800"
               }`}
             >
               Add
@@ -326,8 +331,8 @@ export function OrderPanel({
               onClick={() => setActiveTab("discount")}
               className={`flex-1 py-2 ${
                 activeTab === "discount"
-                  ? "text-primary border-b-2 border-primary"
-                  : "text-gray-500"
+                  ? "rounded-lg bg-white text-primary shadow-sm"
+                  : "rounded-lg text-gray-500 hover:text-gray-800"
               }`}
             >
               Discount
@@ -336,8 +341,8 @@ export function OrderPanel({
               onClick={() => setActiveTab("coupon")}
               className={`flex-1 py-2 ${
                 activeTab === "coupon"
-                  ? "text-primary border-b-2 border-primary"
-                  : "text-gray-500"
+                  ? "rounded-lg bg-white text-primary shadow-sm"
+                  : "rounded-lg text-gray-500 hover:text-gray-800"
               }`}
             >
               Coupon
@@ -346,8 +351,8 @@ export function OrderPanel({
               onClick={() => setActiveTab("note")}
               className={`flex-1 py-2 ${
                 activeTab === "note"
-                  ? "text-primary border-b-2 border-primary"
-                  : "text-gray-500"
+                  ? "rounded-lg bg-white text-primary shadow-sm"
+                  : "rounded-lg text-gray-500 hover:text-gray-800"
               }`}
             >
               Note
@@ -355,7 +360,7 @@ export function OrderPanel({
           </div>
 
           {/* Summary */}
-          <div className="space-y-2 mb-4">
+          <div className="mb-4 space-y-2 rounded-2xl bg-[#faf9f6] p-4">
             <div className="flex justify-between text-sm">
               <span className="text-gray-600">Subtotal</span>
               <span className="font-medium">{formatCurrency(subtotal)}</span>
@@ -364,7 +369,7 @@ export function OrderPanel({
               <span className="text-gray-600">Tax (11%)</span>
               <span className="font-medium">{formatCurrency(tax)}</span>
             </div>
-            <div className="flex justify-between text-lg font-bold pt-2 border-t">
+            <div className="flex justify-between border-t border-[#e9e4dc] pt-3 text-lg font-semibold">
               <span>Payable Amount</span>
               <span className="text-primary">{formatCurrency(total)}</span>
             </div>
@@ -377,7 +382,7 @@ export function OrderPanel({
               <Button
                 onClick={onSplitBill}
                 variant="outline"
-                className="w-full h-12 font-semibold"
+                className="h-11 w-full font-semibold"
                 disabled={items.length === 0}
               >
                 <Split className="w-4 h-4 mr-2" />
@@ -390,7 +395,7 @@ export function OrderPanel({
               <Button
                 onClick={onMergeBill}
                 variant="outline"
-                className="w-full h-12 font-semibold"
+                className="h-11 w-full font-semibold"
                 disabled={items.length === 0}
               >
                 <Merge className="w-4 h-4 mr-2" />
@@ -403,14 +408,14 @@ export function OrderPanel({
               <Button
                 onClick={onHoldOrder}
                 variant="outline"
-                className="flex-1 h-12 font-semibold"
+                className="h-11 flex-1 font-semibold"
                 disabled={items.length === 0}
               >
                 Hold Order
               </Button>
               <Button
                 onClick={onProceed}
-                className="flex-1 h-12 font-semibold"
+                className="h-11 flex-1 font-semibold shadow-sm shadow-primary/15"
                 disabled={items.length === 0}
               >
                 Proceed
@@ -423,26 +428,26 @@ export function OrderPanel({
       {/* Delete Confirmation Modal */}
       {showDeleteModal && itemToDelete && (
         <div
-          className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 animate-fadeIn"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#16231f]/45 p-4 backdrop-blur-sm animate-fadeIn"
           onClick={handleCancelDelete}
         >
           <div
-            className="bg-white rounded-2xl w-full max-w-sm shadow-2xl animate-scaleIn"
+            className="w-full max-w-sm rounded-3xl border border-white/70 bg-white shadow-[0_28px_90px_-28px_rgba(20,35,30,0.45)] animate-scaleIn"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Icon */}
             <div className="flex justify-center pt-6 pb-4">
-              <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center">
-                <Trash2 className="w-8 h-8 text-primary" />
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-rose-50">
+                <Trash2 className="h-7 w-7 text-rose-700" />
               </div>
             </div>
 
             {/* Content */}
             <div className="px-6 pb-6 text-center">
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
+              <h3 className="mb-2 text-xl font-semibold tracking-tight text-gray-900">
                 Hapus Item?
               </h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-sm leading-relaxed text-gray-500">
                 Apakah kamu yakin ingin menghapus{" "}
                 <span className="font-semibold text-gray-900">{itemToDelete.name}</span>{" "}
                 dari pesanan?
@@ -453,14 +458,14 @@ export function OrderPanel({
             <div className="px-6 pb-6 space-y-2">
               <Button
                 onClick={handleConfirmDelete}
-                className="w-full h-12 bg-primary hover:bg-primary/90 text-white font-semibold"
+                className="h-11 w-full bg-rose-700 font-semibold text-white hover:bg-rose-800"
               >
                 Hapus
               </Button>
               <Button
                 onClick={handleCancelDelete}
                 variant="outline"
-                className="w-full h-12 border-gray-300 font-semibold"
+                className="h-11 w-full font-semibold"
               >
                 Batal
               </Button>

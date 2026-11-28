@@ -4,6 +4,7 @@ import { Table } from "@/lib/types";
 import { X, Trash2, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useState, useEffect } from "react";
 
 interface EditPanelProps {
@@ -24,6 +25,7 @@ export function EditPanel({ table, onUpdate, onDelete, onClose, sections }: Edit
 
   const [showShapeDropdown, setShowShapeDropdown] = useState(false);
   const [showSectionDropdown, setShowSectionDropdown] = useState(false);
+  const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
 
   useEffect(() => {
     setFormData({
@@ -42,16 +44,15 @@ export function EditPanel({ table, onUpdate, onDelete, onClose, sections }: Edit
   };
 
   const handleDelete = () => {
-    if (confirm(`Hapus meja ${table.name}?`)) {
-      onDelete();
-    }
+    setShowDeleteConfirmation(true);
   };
 
   return (
-    <div className="fixed right-24 top-1/2 -translate-y-1/2 bg-white rounded-xl shadow-xl border border-gray-200 w-80 z-40">
+    <>
+    <div className="fixed right-24 top-1/2 z-40 w-80 -translate-y-1/2 rounded-2xl border border-[#e7e1d8] bg-white shadow-[0_18px_48px_-30px_rgba(27,44,36,0.6)]">
       {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b border-gray-200">
-        <h3 className="font-semibold">Edit Meja</h3>
+      <div className="flex items-center justify-between border-b border-[#eee9e2] p-4">
+        <h3 className="font-semibold tracking-tight text-gray-900">Edit Meja</h3>
         <button
           onClick={onClose}
           className="p-1 hover:bg-gray-100 rounded transition-colors"
@@ -192,7 +193,7 @@ export function EditPanel({ table, onUpdate, onDelete, onClose, sections }: Edit
       </div>
 
       {/* Actions */}
-      <div className="p-4 border-t border-gray-200 space-y-2">
+      <div className="space-y-2 border-t border-[#eee9e2] bg-[#faf9f6] p-4">
         <Button
           onClick={handleSave}
           className="w-full"
@@ -209,5 +210,16 @@ export function EditPanel({ table, onUpdate, onDelete, onClose, sections }: Edit
         </Button>
       </div>
     </div>
+    <ConfirmDialog
+      isOpen={showDeleteConfirmation}
+      title="Hapus meja?"
+      description={`Meja ${table.name} akan dihapus dari denah.`}
+      onConfirm={() => {
+        setShowDeleteConfirmation(false);
+        onDelete();
+      }}
+      onClose={() => setShowDeleteConfirmation(false)}
+    />
+    </>
   );
 }

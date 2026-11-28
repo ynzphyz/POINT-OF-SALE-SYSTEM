@@ -197,7 +197,7 @@ export function SplitByItemTab({
 
       {/* Unassigned Items Warning */}
       {unassignedItems.length > 0 && (
-        <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-start gap-3">
+        <div className="flex items-start gap-3 rounded-2xl border border-rose-200 bg-rose-50/70 p-4">
           <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
           <div>
             <p className="font-semibold text-red-900 text-sm">
@@ -223,10 +223,10 @@ export function SplitByItemTab({
             return (
               <div
                 key={item.id}
-                className={`bg-white rounded-lg p-4 border-2 transition-colors ${
+                className={`rounded-2xl border p-4 transition-colors ${
                   isUnassigned
                     ? "border-red-200 bg-red-50/50"
-                    : "border-gray-200 hover:border-gray-300"
+                    : "border-[#e9e4dc] bg-white hover:border-[#d3c8b9]"
                 }`}
               >
                 <div className="flex items-start justify-between mb-3">
@@ -260,7 +260,7 @@ export function SplitByItemTab({
                             ? `${getPersonBgColor(person.index)} ${getPersonTextColor(
                                 person.index
                               )} border-2 ${getPersonBorderColor(person.index)}`
-                            : "bg-gray-100 text-gray-600 border-2 border-transparent hover:border-gray-300"
+                            : "border border-transparent bg-[#f5f2ec] text-gray-600 hover:border-[#ddd5c9]"
                         }`}
                       >
                         {person.label}
@@ -289,7 +289,7 @@ export function SplitByItemTab({
             return (
               <div
                 key={person.id}
-                className={`rounded-lg p-4 border-2 ${getPersonBgColor(
+                className={`rounded-2xl border ${getPersonBgColor(
                   person.index
                 )} ${getPersonBorderColor(person.index)}`}
               >
@@ -319,7 +319,7 @@ export function SplitByItemTab({
       <Button
         onClick={handleProceed}
         disabled={unassignedItems.length > 0}
-        className="w-full h-12 text-base font-semibold shadow-lg"
+        className="h-11 w-full text-sm font-semibold shadow-sm shadow-primary/15"
       >
         Lanjut ke Pembayaran
         {unassignedItems.length > 0 && ` (${unassignedItems.length} item belum diassign)`}

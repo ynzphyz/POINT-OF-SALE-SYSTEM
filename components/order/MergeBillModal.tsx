@@ -104,19 +104,22 @@ export function MergeBillModal({
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#16231f]/45 p-4 backdrop-blur-sm animate-fadeIn"
       onClick={handleBackdropClick}
     >
       <div
-        className="bg-white rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden shadow-2xl animate-scaleIn flex flex-col"
+        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-white/70 bg-white shadow-[0_28px_90px_-28px_rgba(20,35,30,0.45)] animate-scaleIn"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200">
-          <h2 className="text-2xl font-bold text-gray-900">Gabung Bill</h2>
+        <div className="flex items-center justify-between border-b border-[#eee9e2] p-5 sm:p-6">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">Pesanan aktif</p>
+            <h2 className="mt-1 text-2xl font-semibold tracking-tight text-gray-900">Gabung Bill</h2>
+          </div>
           <button
             onClick={onClose}
-            className="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f5f2ec] text-gray-500 transition-colors hover:bg-[#ebe6dc] hover:text-gray-900"
           >
             <X className="w-5 h-5 text-gray-600" />
           </button>
@@ -125,11 +128,11 @@ export function MergeBillModal({
         {!showConfirmation ? (
           <>
             {/* Current Order Info */}
-            <div className="p-6 bg-primary/5 border-b border-primary/20">
+            <div className="border-b border-[#eee9e2] bg-[#faf9f6] p-5 sm:p-6">
               <p className="text-sm font-semibold text-gray-700 mb-2">
                 Order Saat Ini
               </p>
-              <div className="bg-white rounded-xl p-4 border-2 border-primary">
+              <div className="rounded-2xl border border-[#e7d2c5] bg-white p-4">
                 <div className="flex justify-between items-start">
                   <div>
                     <h3 className="font-bold text-lg text-gray-900">
@@ -160,7 +163,7 @@ export function MergeBillModal({
             </div>
 
             {/* Search & Order List */}
-            <div className="flex-1 overflow-y-auto p-6">
+            <div className="flex-1 overflow-y-auto p-5 sm:p-6">
               <div className="mb-4">
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
                   Pilih Order untuk Digabung
@@ -189,10 +192,10 @@ export function MergeBillModal({
                       <button
                         key={order.id}
                         onClick={() => handleSelectOrder(order.id)}
-                        className={`w-full text-left rounded-xl p-4 border-2 transition-all ${
+                        className={`w-full rounded-2xl border p-4 text-left transition-all ${
                           isSelected
-                            ? "bg-primary/5 border-primary"
-                            : "bg-white border-gray-200 hover:border-gray-300"
+                            ? "border-primary bg-[#f8eee8]"
+                            : "border-[#e9e4dc] bg-white hover:border-[#d3c8b9]"
                         }`}
                       >
                         <div className="flex justify-between items-start">
@@ -233,8 +236,8 @@ export function MergeBillModal({
 
             {/* Footer with Preview */}
             {selectedOrder && mergedPreview && (
-              <div className="p-6 border-t border-gray-200 bg-gray-50">
-                <div className="bg-white rounded-xl p-4 border border-gray-200 mb-4">
+              <div className="border-t border-[#eee9e2] bg-[#faf9f6] p-5 sm:p-6">
+                <div className="mb-4 rounded-2xl border border-[#e9e4dc] bg-white p-4">
                   <p className="text-sm font-semibold text-gray-700 mb-3">
                     Preview Penggabungan:
                   </p>
@@ -271,7 +274,7 @@ export function MergeBillModal({
         ) : (
           <>
             {/* Confirmation Screen */}
-            <div className="flex-1 overflow-y-auto p-6">
+            <div className="flex-1 overflow-y-auto p-5 sm:p-6">
               <div className="flex justify-center mb-6">
                 <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center">
                   <AlertTriangle className="w-8 h-8 text-primary" />
@@ -342,7 +345,7 @@ export function MergeBillModal({
               </div>
 
               {/* Important Notes */}
-              <div className="mt-6 bg-yellow-50 border border-yellow-200 rounded-xl p-4">
+              <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
                 <p className="text-sm font-semibold text-yellow-900 mb-2">
                   Catatan Penting:
                 </p>
@@ -360,7 +363,7 @@ export function MergeBillModal({
             </div>
 
             {/* Confirmation Footer */}
-            <div className="p-6 border-t border-gray-200 space-y-2">
+            <div className="space-y-2 border-t border-[#eee9e2] bg-[#faf9f6] p-5 sm:p-6">
               <Button
                 onClick={handleConfirmMerge}
                 className="w-full h-12 text-base font-semibold shadow-lg"

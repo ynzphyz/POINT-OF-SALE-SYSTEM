@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -39,19 +40,24 @@ export function Sidebar() {
   }, [pathname]);
 
   return (
-    <div className="fixed left-0 top-0 h-screen w-20 bg-secondary flex flex-col items-center py-6 z-50 shadow-xl">
+    <div className="fixed left-0 top-0 z-50 flex h-screen w-20 flex-col items-center border-r border-white/[0.06] bg-secondary py-5 shadow-[8px_0_30px_-20px_rgba(20,35,30,0.6)]">
       {/* Logo */}
       <div className="mb-8">
-        <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center shadow-lg">
-          <span className="text-white font-bold text-xl">R</span>
-        </div>
+        <Image
+          src="/restro-pos-mark.svg"
+          alt="Restro POS"
+          width={48}
+          height={48}
+          priority
+          className="h-12 w-12 rounded-xl shadow-lg"
+        />
       </div>
 
       {/* Navigation */}
       <nav className="flex-1 flex flex-col gap-2 w-full px-3 relative">
         {/* Animated Background */}
         <div
-          className="absolute left-3 w-14 h-14 bg-primary rounded-xl shadow-lg transition-all duration-300 ease-out"
+          className="absolute left-3 h-14 w-14 rounded-2xl bg-primary shadow-[0_8px_20px_-10px_rgba(185,101,62,0.8)] transition-all duration-300 ease-out"
           style={{
             top: `${activeIndex * (56 + 8)}px`,
           }}
@@ -65,7 +71,7 @@ export function Sidebar() {
               key={item.name}
               href={item.href}
               className={cn(
-                "flex flex-col items-center justify-center gap-1 py-3 rounded-xl transition-all duration-200 group relative z-10 h-14",
+                "group relative z-10 flex h-14 flex-col items-center justify-center gap-1 rounded-2xl py-3 transition-all duration-200",
                 isActive
                   ? "text-white"
                   : "text-gray-400 hover:text-white"

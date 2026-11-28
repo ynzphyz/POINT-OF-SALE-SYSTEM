@@ -104,14 +104,14 @@ export function ItemDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fadeIn p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#16231f]/45 p-4 backdrop-blur-sm animate-fadeIn"
       onClick={handleBackdropClick}
     >
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-[900px] max-h-[90vh] overflow-hidden animate-scaleIn flex flex-col">
+      <div className="flex max-h-[90vh] w-full max-w-[900px] flex-col overflow-hidden rounded-3xl border border-white/70 bg-white shadow-[0_28px_90px_-28px_rgba(20,35,30,0.45)] animate-scaleIn">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 w-10 h-10 bg-white/95 backdrop-blur rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors shadow-lg border border-gray-200"
+          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/95 shadow-lg backdrop-blur transition-colors hover:bg-[#f5f2ec]"
         >
           <X className="w-5 h-5 text-gray-600" />
         </button>
@@ -119,7 +119,7 @@ export function ItemDetailModal({
         {/* Content - 2 Column Layout */}
         <div className="flex flex-col md:flex-row overflow-hidden">
           {/* Left Column - Image */}
-          <div className="relative w-full md:w-1/2 h-64 md:h-auto bg-gray-100 overflow-hidden flex-shrink-0">
+          <div className="relative h-48 w-full flex-shrink-0 overflow-hidden bg-[#f2efe9] sm:h-56 md:h-auto md:w-1/2">
             {item.image ? (
               <img
                 src={item.image}
@@ -145,18 +145,18 @@ export function ItemDetailModal({
             <div className="p-6 flex-1">
               {/* Item Info */}
               <div className="mb-5">
-                <h2 className="text-2xl font-bold text-gray-900 mb-2 pr-8">
+                <h2 className="mb-2 pr-8 text-2xl font-semibold tracking-tight text-gray-900">
                   {item.name}
                 </h2>
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
+                  <span className="inline-flex items-center rounded-full bg-[#f7eee8] px-3 py-1 text-xs font-semibold text-primary">
                     {item.category}
                   </span>
                   <span className="text-2xl font-bold text-primary">
                     {formatCurrency(item.price)}
                   </span>
                 </div>
-                <p className="text-gray-600 text-sm leading-relaxed">
+                <p className="text-sm leading-relaxed text-gray-500">
                   {getDescription()}
                 </p>
               </div>
@@ -167,7 +167,7 @@ export function ItemDetailModal({
               {/* Quantity Selector */}
               <div className="mb-4">
                 <div className="flex items-center justify-between mb-2">
-                  <label className="block text-sm font-semibold text-gray-700">
+                  <label className="block text-sm font-semibold text-gray-800">
                     Quantity
                   </label>
                   {item.allow_half_portion && (
@@ -181,7 +181,7 @@ export function ItemDetailModal({
                   <button
                     onClick={() => handleQuantityChange(-1)}
                     disabled={quantity <= (item.allow_half_portion ? 0.5 : 1)}
-                    className="w-12 h-12 rounded-xl bg-gray-100 hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center transition-colors"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#e7e1d8] bg-white text-gray-600 transition-colors hover:bg-[#f5f2ec] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <Minus className="w-5 h-5" />
                   </button>
@@ -196,7 +196,7 @@ export function ItemDetailModal({
                   {/* Plus Button */}
                   <button
                     onClick={handleAddOne}
-                    className="w-12 h-12 rounded-xl bg-primary hover:bg-primary/90 text-white flex items-center justify-center transition-colors shadow-md"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-white shadow-sm shadow-primary/20 transition-colors hover:bg-primary/90"
                   >
                     <Plus className="w-5 h-5" />
                   </button>
@@ -205,7 +205,7 @@ export function ItemDetailModal({
                   {item.allow_half_portion && (
                     <button
                       onClick={handleAddHalfPortion}
-                      className="w-12 h-12 rounded-xl bg-white border-2 border-primary text-primary hover:bg-orange-50 active:bg-primary active:text-white flex items-center justify-center transition-colors shadow-sm font-bold text-xl"
+                      className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary bg-white text-lg font-semibold text-primary shadow-sm transition-colors hover:bg-[#f8eee8] active:bg-primary active:text-white"
                       title="Tambah ½ porsi"
                     >
                       ½
@@ -249,7 +249,7 @@ export function ItemDetailModal({
               </div>
 
               {/* Price Summary */}
-              <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-4 mb-4 border border-gray-200">
+              <div className="mb-4 rounded-2xl border border-[#eee9e2] bg-[#faf9f6] p-4">
                 <div className="flex justify-between items-center text-sm mb-1">
                   <span className="text-gray-600">
                     {formatCurrency(item.price)} × {formatQuantity(quantity)}
@@ -278,7 +278,7 @@ export function ItemDetailModal({
             </div>
 
             {/* Action Buttons - Fixed at bottom */}
-            <div className="p-6 pt-0">
+            <div className="border-t border-[#eee9e2] bg-[#faf9f6] p-5 pt-4 sm:p-6 sm:pt-4">
               <div className="flex gap-3">
                 <Button
                   onClick={onClose}

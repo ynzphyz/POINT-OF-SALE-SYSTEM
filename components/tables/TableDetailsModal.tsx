@@ -28,10 +28,10 @@ export function TableDetailsModal({ table, onClose }: TableDetailsModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl w-full max-w-md shadow-xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#16231f]/45 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-md overflow-hidden rounded-3xl border border-white/70 bg-white shadow-[0_28px_90px_-28px_rgba(20,35,30,0.45)]">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200">
+        <div className="flex items-center justify-between border-b border-[#eee9e2] p-5 sm:p-6">
           <div>
             <h2 className="text-2xl font-bold">Meja {table.name}</h2>
             <p className="text-gray-600 text-sm">{table.section}</p>
@@ -47,7 +47,7 @@ export function TableDetailsModal({ table, onClose }: TableDetailsModalProps) {
         {/* Content */}
         <div className="p-6 space-y-4">
           {/* Customer Info */}
-          <div className="bg-gray-50 rounded-lg p-4">
+          <div className="rounded-2xl border border-[#eee9e2] bg-[#faf9f6] p-4">
             <div className="flex items-center gap-3 mb-3">
               <div className="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center">
                 <Users className="w-5 h-5 text-primary" />
@@ -66,7 +66,7 @@ export function TableDetailsModal({ table, onClose }: TableDetailsModalProps) {
           </div>
 
           {/* Order Summary */}
-          <div className="bg-blue-50 rounded-lg p-4">
+          <div className="rounded-2xl border border-[#e1e6e2] bg-[#f3f6f3] p-4">
             <div className="flex items-center gap-2 mb-3">
               <ShoppingBag className="w-5 h-5 text-blue-600" />
               <span className="font-semibold text-blue-900">Order #{mockOrder.orderNumber}</span>
@@ -85,7 +85,7 @@ export function TableDetailsModal({ table, onClose }: TableDetailsModalProps) {
         </div>
 
         {/* Actions */}
-        <div className="p-6 border-t border-gray-200 space-y-3">
+        <div className="space-y-3 border-t border-[#eee9e2] bg-[#faf9f6] p-5 sm:p-6">
           <Button className="w-full" size="lg">
             <Receipt className="w-4 h-4 mr-2" />
             Lihat Order Detail

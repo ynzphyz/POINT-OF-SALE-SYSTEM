@@ -5,6 +5,7 @@ import { MenuItem } from "@/lib/types";
 import { Search, Plus, Edit2, Trash2, X, Package, CheckCircle2, XCircle, Upload, Image as ImageIcon, Check, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { generateMenuCode } from "@/lib/utils";
 import { useMenuItems } from "@/lib/useMenuItems";
 
@@ -14,6 +15,7 @@ export default function InventoryPage() {
   const [selectedCategory, setSelectedCategory] = useState("Semua");
   const [showModal, setShowModal] = useState(false);
   const [editingItem, setEditingItem] = useState<MenuItem | null>(null);
+  const [itemToDelete, setItemToDelete] = useState<MenuItem | null>(null);
   const [imagePreview, setImagePreview] = useState<string>("");
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
@@ -196,14 +198,18 @@ export default function InventoryPage() {
   };
 
   const handleDelete = (item: MenuItem) => {
-    if (confirm(`Hapus menu "${item.name}"?`)) {
-      deleteMenuItem(item.id);
-      showNotification(`Menu "${item.name}" berhasil dihapus`);
-    }
+    setItemToDelete(item);
+  };
+
+  const confirmDelete = () => {
+    if (!itemToDelete) return;
+    deleteMenuItem(itemToDelete.id);
+    showNotification(`Menu "${itemToDelete.name}" berhasil dihapus`);
+    setItemToDelete(null);
   };
 
   return (
-    <div className="p-6">
+    <div className="min-h-full p-5 sm:p-7">
       {isLoading ? (
         <div className="flex items-center justify-center h-96">
           <div className="text-gray-400">Loading menu items...</div>
@@ -211,23 +217,28 @@ export default function InventoryPage() {
       ) : (
         <>
           {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold mb-2">Master Menu</h1>
-          <p className="text-gray-600">Kelola menu dan inventori restoran</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+            Catalog management
+          </p>
+          <h1 className="text-3xl font-semibold tracking-tight text-gray-900">
+            Master Menu
+          </h1>
+          <p className="mt-1 text-sm text-gray-500">Kelola menu dan inventori restoran</p>
         </div>
-        <Button onClick={handleAddNew}>
+        <Button onClick={handleAddNew} className="shadow-sm shadow-primary/15">
           <Plus className="w-4 h-4 mr-2" />
           Tambah Menu
         </Button>
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-4 gap-4 mb-6">
-        <div className="bg-white rounded-xl p-5 shadow-sm">
+      <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-4">
+        <div className="rounded-2xl border border-[#e9e4dc] bg-white p-4 shadow-sm shadow-black/[0.02]">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center">
-              <Package className="w-6 h-6 text-blue-600" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f5f2ec]">
+              <Package className="h-5 w-5 text-gray-600" />
             </div>
             <div>
               <p className="text-sm text-gray-600">Total Menu</p>
@@ -236,10 +247,10 @@ export default function InventoryPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-5 shadow-sm">
+        <div className="rounded-2xl border border-[#e9e4dc] bg-white p-4 shadow-sm shadow-black/[0.02]">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center">
-              <CheckCircle2 className="w-6 h-6 text-green-600" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50">
+              <CheckCircle2 className="h-5 w-5 text-emerald-700" />
             </div>
             <div>
               <p className="text-sm text-gray-600">Tersedia</p>
@@ -248,9 +259,9 @@ export default function InventoryPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-5 shadow-sm">
+        <div className="rounded-2xl border border-[#e9e4dc] bg-white p-4 shadow-sm shadow-black/[0.02]">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f7eee8]">
               <span className="text-xl font-bold text-primary">½</span>
             </div>
             <div>
@@ -260,10 +271,10 @@ export default function InventoryPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-5 shadow-sm">
+        <div className="rounded-2xl border border-[#e9e4dc] bg-white p-4 shadow-sm shadow-black/[0.02]">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-purple-50 rounded-lg flex items-center justify-center">
-              <span className="text-xl font-bold text-purple-600">#</span>
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100">
+              <span className="text-lg font-semibold text-slate-600">#</span>
             </div>
             <div>
               <p className="text-sm text-gray-600">Kategori</p>
@@ -274,8 +285,8 @@ export default function InventoryPage() {
       </div>
 
       {/* Search and Filter */}
-      <div className="bg-white rounded-xl p-4 shadow-sm mb-6">
-        <div className="flex gap-4">
+      <div className="mb-5 rounded-2xl border border-[#e9e4dc] bg-white p-3 shadow-sm shadow-black/[0.02]">
+        <div className="flex flex-col gap-3 xl:flex-row">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
             <Input
@@ -286,15 +297,15 @@ export default function InventoryPage() {
               className="pl-10"
             />
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-1 overflow-x-auto scrollbar-hide">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-6 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`rounded-xl px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:text-sm ${
                   selectedCategory === cat
-                    ? "bg-primary text-white"
-                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    ? "bg-secondary text-white"
+                    : "text-gray-500 hover:bg-[#f5f2ec] hover:text-gray-900"
                 }`}
               >
                 {cat}
@@ -305,14 +316,14 @@ export default function InventoryPage() {
       </div>
 
       {/* Menu Grid */}
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         {filteredItems.map((item) => (
           <div
             key={item.id}
-            className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-gray-100"
+            className="overflow-hidden rounded-2xl border border-[#e9e4dc] bg-white shadow-sm shadow-black/[0.02] transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
           >
             {/* Image */}
-            <div className="relative w-full aspect-square overflow-hidden bg-gray-100">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f2efe9]">
               {item.image ? (
                 <img
                   src={item.image}
@@ -328,10 +339,10 @@ export default function InventoryPage() {
               {/* Badges */}
               <div className="absolute top-2 right-2">
                 <span
-                  className={`inline-flex px-2 py-1 rounded-full text-xs font-semibold ${
+                  className={`inline-flex rounded-lg bg-white/95 px-2.5 py-1 text-[11px] font-semibold shadow-sm ${
                     item.available
-                      ? "bg-green-500 text-white"
-                      : "bg-red-500 text-white"
+                      ? "text-emerald-800"
+                      : "text-rose-700"
                   }`}
                 >
                   {item.available ? "Tersedia" : "Habis"}
@@ -340,14 +351,14 @@ export default function InventoryPage() {
 
               {item.allow_half_portion && (
                 <div className="absolute top-2 left-2">
-                  <span className="inline-flex px-2 py-1 rounded-full text-xs font-semibold bg-primary text-white">
+                  <span className="inline-flex rounded-lg bg-[#18352d]/90 px-2.5 py-1 text-[11px] font-semibold text-white">
                     ½ Porsi
                   </span>
                 </div>
               )}
 
               <div className="absolute bottom-2 left-2">
-                <span className="inline-flex px-2 py-1 rounded-full text-xs font-medium bg-black/60 text-white">
+                <span className="inline-flex rounded-lg bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
                   {item.category}
                 </span>
               </div>
@@ -355,44 +366,44 @@ export default function InventoryPage() {
 
             {/* Content */}
             <div className="p-4">
-              <p className="text-xs text-gray-500 mb-1">{item.code}</p>
-              <h3 className="font-semibold text-sm mb-3 line-clamp-2 min-h-[2.5rem]">
+              <p className="mb-1 text-[11px] font-medium tracking-wide text-gray-400">{item.code}</p>
+              <h3 className="mb-3 min-h-[2.5rem] line-clamp-2 text-sm font-semibold tracking-tight text-gray-900">
                 {item.name}
               </h3>
 
               <div className="space-y-2 mb-4">
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-gray-600">Harga Jual</span>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-500">Harga Jual</span>
                   <span className="text-primary font-bold">
                     Rp {item.price.toLocaleString("id-ID")}
                   </span>
                 </div>
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-gray-600">HPP</span>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-500">HPP</span>
                   <span className="font-medium">
                     Rp {item.cost.toLocaleString("id-ID")}
                   </span>
                 </div>
-                <div className="flex justify-between items-center text-sm pt-2 border-t border-gray-100">
-                  <span className="text-gray-600">Profit</span>
-                  <span className="text-green-600 font-bold">
+                <div className="flex items-center justify-between border-t border-[#eee9e2] pt-2 text-sm">
+                  <span className="text-gray-500">Profit</span>
+                  <span className="font-semibold text-success">
                     Rp {(item.price - item.cost).toLocaleString("id-ID")}
                   </span>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex gap-2">
+              <div className="flex gap-2 border-t border-[#eee9e2] pt-3">
                 <button
                   onClick={() => handleEdit(item)}
-                  className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors text-sm font-medium"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#e4dfd6] bg-white px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-[#f5f2ec]"
                 >
                   <Edit2 className="w-4 h-4" />
                   Edit
                 </button>
                 <button
                   onClick={() => handleDelete(item)}
-                  className="flex items-center justify-center gap-2 px-3 py-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-colors"
+                  className="flex items-center justify-center gap-2 rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-rose-700 transition-colors hover:bg-rose-100"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -404,7 +415,7 @@ export default function InventoryPage() {
 
       {/* Empty State */}
       {filteredItems.length === 0 && (
-        <div className="bg-white rounded-xl p-12 text-center shadow-sm">
+        <div className="rounded-2xl border border-dashed border-[#d9d3ca] bg-white/70 p-12 text-center">
           <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
           <h3 className="text-lg font-semibold mb-2">Tidak ada menu ditemukan</h3>
           <p className="text-gray-600">Coba ubah filter atau kata kunci pencarian</p>
@@ -413,10 +424,10 @@ export default function InventoryPage() {
 
       {/* Add/Edit Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl w-full max-w-4xl shadow-xl max-h-[90vh] flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#16231f]/45 p-4 backdrop-blur-sm">
+          <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/70 bg-white shadow-[0_28px_90px_-28px_rgba(20,35,30,0.45)]">
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+            <div className="flex items-center justify-between border-b border-[#eee9e2] p-5 sm:p-6">
               <div>
                 <h2 className="text-2xl font-bold mb-1">
                   {editingItem ? "Edit Menu" : "Tambah Menu Baru"}
@@ -432,16 +443,16 @@ export default function InventoryPage() {
             </div>
 
             {/* Modal Body */}
-            <div className="p-6 grid grid-cols-5 gap-6 overflow-y-auto">
+            <div className="grid grid-cols-1 gap-5 overflow-y-auto p-5 md:grid-cols-5 md:gap-6 sm:p-6">
               {/* Left Column - Image Upload (2 cols) */}
-              <div className="col-span-2 space-y-4">
+              <div className="space-y-4 md:col-span-2">
                 <div>
                   <label className="block text-sm font-semibold mb-2">
                     Gambar Menu
                   </label>
                   <div className="relative">
                     {imagePreview ? (
-                      <div className="relative h-64 rounded-xl overflow-hidden bg-gray-100 border border-gray-200 group">
+                      <div className="group relative h-48 overflow-hidden rounded-2xl border border-[#e9e4dc] bg-[#f2efe9] sm:h-56">
                         <img
                           src={imagePreview}
                           alt="Preview"
@@ -460,8 +471,8 @@ export default function InventoryPage() {
                         </div>
                       </div>
                     ) : (
-                      <label className="flex flex-col items-center justify-center h-64 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-primary hover:bg-orange-50 transition-all bg-gray-50">
-                        <div className="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center mb-3">
+                      <label className="flex h-48 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#d9d3ca] bg-[#faf9f6] transition-all hover:border-primary hover:bg-[#f8eee8] sm:h-56">
+                        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#f0ece5]">
                           <Upload className="w-6 h-6 text-gray-500" />
                         </div>
                         <span className="text-sm font-medium text-gray-700 mb-1">Upload Gambar</span>
@@ -479,7 +490,7 @@ export default function InventoryPage() {
 
                 {/* Toggle Switches */}
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
+                  <div className="flex items-center justify-between rounded-xl border border-[#e9e4dc] bg-[#faf9f6] p-3">
                     <div>
                       <p className="font-semibold text-sm">Izinkan ½ Porsi</p>
                       <p className="text-xs text-gray-600">Customer bisa pesan setengah porsi</p>
@@ -498,7 +509,7 @@ export default function InventoryPage() {
                     </button>
                   </div>
 
-                  <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
+                  <div className="flex items-center justify-between rounded-xl border border-[#e9e4dc] bg-[#faf9f6] p-3">
                     <div>
                       <p className="font-semibold text-sm">Status Ketersediaan</p>
                       <p className="text-xs text-gray-600">Menu tersedia untuk dijual</p>
@@ -520,8 +531,8 @@ export default function InventoryPage() {
               </div>
 
               {/* Right Column - Form Fields (3 cols) */}
-              <div className="col-span-3 space-y-4">
-                <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-4 md:col-span-3">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label className="block text-sm font-semibold mb-2">
                       Kode Menu
@@ -531,7 +542,7 @@ export default function InventoryPage() {
                         type="text"
                         value={formData.code || "Pilih kategori dulu"}
                         readOnly
-                        className="bg-gray-50 cursor-not-allowed pr-20"
+                        className="cursor-not-allowed bg-[#f7f5f0] pr-20"
                       />
                       <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
                         <span className="text-xs font-medium text-gray-500 bg-gray-200 px-2 py-0.5 rounded">
@@ -549,7 +560,7 @@ export default function InventoryPage() {
                     <select
                       value={formData.category}
                       onChange={(e) => handleCategoryChange(e.target.value)}
-                      className="w-full h-10 px-3 border border-gray-300 rounded-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                      className="h-11 w-full rounded-xl border border-[#e1ddd5] bg-white px-3.5 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                     >
                       <option value="Starters">Starters</option>
                       <option value="Breakfast">Breakfast</option>
@@ -582,11 +593,11 @@ export default function InventoryPage() {
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     placeholder="Deskripsi singkat menu..."
                     rows={3}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg resize-none focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    className="w-full resize-none rounded-xl border border-[#e1ddd5] px-3.5 py-2 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label className="block text-sm font-semibold mb-2">
                       Harga Jual (Rp)
@@ -614,7 +625,7 @@ export default function InventoryPage() {
 
                 {/* Profit Display */}
                 {formData.price > 0 && formData.cost > 0 && (
-                  <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                  <div className="rounded-xl border border-emerald-100 bg-emerald-50/70 p-4">
                     <div className="flex justify-between items-center mb-1">
                       <span className="text-sm font-medium text-gray-700">Profit per Item</span>
                       <span className="text-xl font-bold text-green-600">
@@ -633,10 +644,10 @@ export default function InventoryPage() {
             </div>
 
             {/* Modal Footer */}
-            <div className="flex gap-3 p-6 border-t border-gray-200">
+            <div className="flex gap-3 border-t border-[#eee9e2] bg-[#faf9f6] p-5 sm:p-6">
               <Button
                 onClick={() => setShowModal(false)}
-                className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700"
+                className="flex-1 border border-[#e4dfd6] bg-white text-gray-600 hover:bg-[#f5f2ec]"
               >
                 Batal
               </Button>
@@ -654,7 +665,7 @@ export default function InventoryPage() {
       {/* Toast Notification */}
       {showToast && (
         <div className="fixed bottom-6 right-6 z-50 animate-in slide-in-from-bottom-5">
-          <div className={`flex items-center gap-3 px-6 py-4 rounded-xl shadow-lg ${
+          <div className={`flex items-center gap-3 rounded-2xl px-5 py-4 shadow-lg ${
             toastType === "success" 
               ? "bg-green-500 text-white" 
               : "bg-red-500 text-white"
@@ -670,9 +681,17 @@ export default function InventoryPage() {
       )}
 
       {/* Category Change Confirmation Dialog */}
+      <ConfirmDialog
+        isOpen={itemToDelete !== null}
+        title="Hapus menu?"
+        description={itemToDelete ? `Menu "${itemToDelete.name}" akan dihapus dari daftar.` : ""}
+        onConfirm={confirmDelete}
+        onClose={() => setItemToDelete(null)}
+      />
+
       {showCategoryChangeDialog && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl w-full max-w-md shadow-xl p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#16231f]/45 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-3xl border border-white/70 bg-white p-6 shadow-[0_28px_90px_-28px_rgba(20,35,30,0.45)]">
             <h3 className="text-xl font-bold mb-3">Konfirmasi Perubahan Kategori</h3>
             <p className="text-gray-600 mb-6">
               Mengubah kategori akan mengubah kode menu secara otomatis. Apakah Anda yakin ingin melanjutkan?

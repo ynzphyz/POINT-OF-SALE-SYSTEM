@@ -26,13 +26,13 @@ export function TableElement({
   const getStatusColors = () => {
     switch (table.status) {
       case "available":
-        return "border-green-500 bg-green-50 hover:bg-green-100";
+        return "border-emerald-300 bg-[#f4f8f2] hover:bg-[#edf5ea]";
       case "occupied":
-        return "border-red-500 bg-red-50 hover:bg-red-100";
+        return "border-rose-300 bg-[#fbf2ef] hover:bg-[#f8e9e4]";
       case "reserved":
-        return "border-yellow-500 bg-yellow-50 hover:bg-yellow-100";
+        return "border-amber-300 bg-[#fbf7ed] hover:bg-[#f8f0dd]";
       case "cleaning":
-        return "border-gray-400 bg-gray-50 hover:bg-gray-100";
+        return "border-stone-300 bg-[#f5f3ef] hover:bg-[#eeeae3]";
       default:
         return "border-gray-300 bg-white";
     }
@@ -66,8 +66,8 @@ export function TableElement({
         table.shape === "circle" ? "rounded-full" : "rounded-xl",
         getStatusColors(),
         isEditMode && "cursor-move hover:scale-105",
-        isDragging && "border-blue-500 border-4 shadow-2xl",
-        isSelected && "ring-2 ring-blue-500",
+        isDragging && "border-primary border-4 shadow-2xl",
+        isSelected && "ring-2 ring-primary ring-offset-2",
         !isDragging && "transition-all duration-200"
       )}
       style={{
@@ -122,54 +122,54 @@ export function TableElement({
           {/* Rotation Handle */}
           <div
             onPointerDown={handleRotatePointerDown}
-            className="rotate-handle absolute -top-8 left-1/2 -translate-x-1/2 w-6 h-6 bg-blue-500 rounded-full cursor-grab hover:bg-blue-600 flex items-center justify-center shadow-lg z-10"
+            className="rotate-handle absolute -top-8 left-1/2 z-10 flex h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full bg-primary shadow-lg cursor-grab hover:bg-primary/90"
             style={{ touchAction: "none" }}
           >
-            <div className="w-1 h-4 bg-blue-500 absolute bottom-6" />
+            <div className="absolute bottom-6 h-4 w-1 bg-primary" />
             <span className="text-white text-xs">↻</span>
           </div>
 
           {/* Corner Resize Handles */}
           <div
             onPointerDown={(e) => handleResizePointerDown(e, "nw")}
-            className="resize-handle absolute -top-1 -left-1 w-3 h-3 bg-white border-2 border-blue-500 rounded-full cursor-nw-resize z-10"
+            className="resize-handle absolute -top-1 -left-1 z-10 h-3 w-3 cursor-nw-resize rounded-full border-2 border-primary bg-white"
             style={{ touchAction: "none" }}
           />
           <div
             onPointerDown={(e) => handleResizePointerDown(e, "ne")}
-            className="resize-handle absolute -top-1 -right-1 w-3 h-3 bg-white border-2 border-blue-500 rounded-full cursor-ne-resize z-10"
+            className="resize-handle absolute -top-1 -right-1 z-10 h-3 w-3 cursor-ne-resize rounded-full border-2 border-primary bg-white"
             style={{ touchAction: "none" }}
           />
           <div
             onPointerDown={(e) => handleResizePointerDown(e, "sw")}
-            className="resize-handle absolute -bottom-1 -left-1 w-3 h-3 bg-white border-2 border-blue-500 rounded-full cursor-sw-resize z-10"
+            className="resize-handle absolute -bottom-1 -left-1 z-10 h-3 w-3 cursor-sw-resize rounded-full border-2 border-primary bg-white"
             style={{ touchAction: "none" }}
           />
           <div
             onPointerDown={(e) => handleResizePointerDown(e, "se")}
-            className="resize-handle absolute -bottom-1 -right-1 w-3 h-3 bg-white border-2 border-blue-500 rounded-full cursor-se-resize z-10"
+            className="resize-handle absolute -bottom-1 -right-1 z-10 h-3 w-3 cursor-se-resize rounded-full border-2 border-primary bg-white"
             style={{ touchAction: "none" }}
           />
 
           {/* Side Resize Handles */}
           <div
             onPointerDown={(e) => handleResizePointerDown(e, "n")}
-            className="resize-handle absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-2 border-blue-500 rounded-full cursor-n-resize z-10"
+            className="resize-handle absolute -top-1 left-1/2 z-10 h-3 w-3 -translate-x-1/2 cursor-n-resize rounded-full border-2 border-primary bg-white"
             style={{ touchAction: "none" }}
           />
           <div
             onPointerDown={(e) => handleResizePointerDown(e, "s")}
-            className="resize-handle absolute -bottom-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-2 border-blue-500 rounded-full cursor-s-resize z-10"
+            className="resize-handle absolute -bottom-1 left-1/2 z-10 h-3 w-3 -translate-x-1/2 cursor-s-resize rounded-full border-2 border-primary bg-white"
             style={{ touchAction: "none" }}
           />
           <div
             onPointerDown={(e) => handleResizePointerDown(e, "w")}
-            className="resize-handle absolute top-1/2 -translate-y-1/2 -left-1 w-3 h-3 bg-white border-2 border-blue-500 rounded-full cursor-w-resize z-10"
+            className="resize-handle absolute top-1/2 -left-1 z-10 h-3 w-3 -translate-y-1/2 cursor-w-resize rounded-full border-2 border-primary bg-white"
             style={{ touchAction: "none" }}
           />
           <div
             onPointerDown={(e) => handleResizePointerDown(e, "e")}
-            className="resize-handle absolute top-1/2 -translate-y-1/2 -right-1 w-3 h-3 bg-white border-2 border-blue-500 rounded-full cursor-e-resize z-10"
+            className="resize-handle absolute top-1/2 -right-1 z-10 h-3 w-3 -translate-y-1/2 cursor-e-resize rounded-full border-2 border-primary bg-white"
             style={{ touchAction: "none" }}
           />
         </>

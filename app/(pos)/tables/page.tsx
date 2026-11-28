@@ -12,6 +12,8 @@ import { EditPanel } from "@/components/tables/EditPanel";
 import { EditElementPanel } from "@/components/tables/EditElementPanel";
 import { FloorSettingsModal, FloorSettings } from "@/components/tables/FloorSettingsModal";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { cn } from "@/lib/utils";
 import { saveFloorPlan, loadFloorPlan } from "@/lib/floor-storage";
 import { useHistory } from "@/lib/useHistory";
@@ -35,6 +37,9 @@ export default function TablesPage() {
   const [snapToGrid, setSnapToGrid] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isAddFloorOpen, setIsAddFloorOpen] = useState(false);
+  const [newFloorName, setNewFloorName] = useState("");
+  const [floorToDelete, setFloorToDelete] = useState<string | null>(null);
   const [floorSettings, setFloorSettings] = useState<FloorSettings>({
     floorColor: "#EFF6FF",
     boxColor: "#E5E7EB",
@@ -284,11 +289,17 @@ export default function TablesPage() {
   };
 
   const handleAddFloor = () => {
-    const floorName = prompt("Nama lantai baru:");
-    if (floorName && floorName.trim()) {
-      setFloors((prev) => [...prev, floorName.trim()]);
-      showToastMessage(`Lantai "${floorName}" ditambahkan`);
-    }
+    setNewFloorName("");
+    setIsAddFloorOpen(true);
+  };
+
+  const confirmAddFloor = () => {
+    const floorName = newFloorName.trim();
+    if (!floorName) return;
+    setFloors((prev) => [...prev, floorName]);
+    showToastMessage(`Lantai "${floorName}" ditambahkan`);
+    setIsAddFloorOpen(false);
+    setNewFloorName("");
   };
 
   const handleDeleteFloor = (floorName: string) => {
@@ -297,19 +308,23 @@ export default function TablesPage() {
       return;
     }
 
-    if (confirm(`Hapus lantai "${floorName}"? Semua meja dan elemen di lantai ini akan dihapus.`)) {
-      setFloors((prev) => prev.filter((f) => f !== floorName));
-      setFloorPlanState({
-        tables: tables.filter((t) => t.floor !== floorName),
-        elements: elements.filter((e) => e.floor !== floorName),
-      });
+    setFloorToDelete(floorName);
+  };
 
-      if (selectedFloor === floorName) {
-        setSelectedFloor(floors.find((f) => f !== floorName) || floors[0]);
-      }
+  const confirmDeleteFloor = () => {
+    if (!floorToDelete) return;
+    setFloors((prev) => prev.filter((f) => f !== floorToDelete));
+    setFloorPlanState({
+      tables: tables.filter((t) => t.floor !== floorToDelete),
+      elements: elements.filter((e) => e.floor !== floorToDelete),
+    });
 
-      showToastMessage(`Lantai "${floorName}" dihapus`);
+    if (selectedFloor === floorToDelete) {
+      setSelectedFloor(floors.find((f) => f !== floorToDelete) || floors[0]);
     }
+
+    showToastMessage(`Lantai "${floorToDelete}" dihapus`);
+    setFloorToDelete(null);
   };
 
   const showToastMessage = (message: string) => {
@@ -333,13 +348,16 @@ export default function TablesPage() {
   const isEmpty = filteredTables.length === 0 && filteredElements.length === 0;
 
   return (
-    <div className="flex flex-col h-screen">
+    <div className="flex h-screen flex-col bg-background">
       {/* Top Bar */}
-      <div className="bg-white border-b border-gray-200 px-6 py-4">
+      <div className="border-b border-[#e7e1d8] bg-white px-5 py-4 shadow-[0_8px_24px_-24px_rgba(35,42,37,0.4)] sm:px-7">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h1 className="text-2xl font-bold">Floor Plan</h1>
-            <p className="text-gray-600 text-sm">Kelola meja dan tata letak restoran</p>
+            <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
+              Dining room
+            </p>
+            <h1 className="text-2xl font-semibold tracking-tight text-gray-900">Floor Plan</h1>
+            <p className="mt-1 text-sm text-gray-500">Kelola meja dan tata letak restoran</p>
           </div>
 
           {isEditMode ? (
@@ -349,7 +367,7 @@ export default function TablesPage() {
                 onClick={undo}
                 disabled={!canUndo}
                 variant="outline"
-                className="border-gray-300"
+                className="border-[#e4dfd6]"
                 title="Undo (Ctrl+Z)"
               >
                 <Undo2 className="w-4 h-4" />
@@ -358,25 +376,25 @@ export default function TablesPage() {
                 onClick={redo}
                 disabled={!canRedo}
                 variant="outline"
-                className="border-gray-300"
+                className="border-[#e4dfd6]"
                 title="Redo (Ctrl+Y)"
               >
                 <Redo2 className="w-4 h-4" />
               </Button>
 
-              <div className="border-l border-gray-300 mx-2" />
+              <div className="mx-2 border-l border-[#e4dfd6]" />
 
-              <Button onClick={handleCancelEdit} variant="outline" className="border-gray-300">
+              <Button onClick={handleCancelEdit} variant="outline">
                 <X className="w-4 h-4 mr-2" />
                 Batal
               </Button>
-              <Button onClick={handleSaveLayout} className="bg-primary hover:bg-primary/90">
+              <Button onClick={handleSaveLayout} className="shadow-sm shadow-primary/15">
                 <Save className="w-4 h-4 mr-2" />
                 Simpan Layout
               </Button>
             </div>
           ) : (
-            <Button onClick={() => setIsEditMode(true)} className="bg-primary hover:bg-primary/90">
+            <Button onClick={() => setIsEditMode(true)} className="shadow-sm shadow-primary/15">
               <Edit3 className="w-4 h-4 mr-2" />
               Edit Layout
             </Button>
@@ -384,17 +402,17 @@ export default function TablesPage() {
         </div>
 
         {/* Floor Tabs */}
-        <div className="flex items-center gap-4">
-          <div className="flex gap-2">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap gap-1.5">
             {floors.map((floor) => (
               <div key={floor} className="relative group">
                 <button
                   onClick={() => setSelectedFloor(floor)}
                   className={cn(
-                    "px-6 py-2 rounded-lg text-sm font-medium transition-colors",
+                    "rounded-xl px-4 py-2 text-sm font-medium transition-colors",
                     selectedFloor === floor
-                      ? "bg-primary text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                      ? "bg-secondary text-white"
+                      : "bg-[#f5f2ec] text-gray-600 hover:bg-[#ebe6dc]"
                   )}
                 >
                   {floor}
@@ -414,7 +432,7 @@ export default function TablesPage() {
             {isEditMode && (
               <button
                 onClick={handleAddFloor}
-                className="px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors flex items-center gap-1"
+                className="flex items-center gap-1 rounded-xl border border-dashed border-[#d6cec2] px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-[#f5f2ec]"
               >
                 <Plus className="w-4 h-4" />
                 Lantai
@@ -424,22 +442,22 @@ export default function TablesPage() {
 
           {/* Status Summary */}
           {!isEditMode && (
-            <div className="flex items-center gap-4 ml-auto">
+            <div className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-2">
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-green-500" />
-                <span className="text-sm text-gray-600">
+                <div className="h-2.5 w-2.5 rounded-full bg-emerald-600" />
+                <span className="text-xs text-gray-500">
                   Tersedia: <span className="font-semibold">{statusCounts.available}</span>
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-red-500" />
-                <span className="text-sm text-gray-600">
+                <div className="h-2.5 w-2.5 rounded-full bg-rose-600" />
+                <span className="text-xs text-gray-500">
                   Terisi: <span className="font-semibold">{statusCounts.occupied}</span>
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                <span className="text-sm text-gray-600">
+                <div className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+                <span className="text-xs text-gray-500">
                   Reserved: <span className="font-semibold">{statusCounts.reserved}</span>
                 </span>
               </div>
@@ -449,7 +467,7 @@ export default function TablesPage() {
       </div>
 
       {/* Canvas Area */}
-      <div className="flex-1 relative">
+      <div className="relative min-h-0 flex-1 border-b border-[#e7e1d8]">
         {isLoading ? (
           <div className="flex items-center justify-center h-full">
             <div className="animate-pulse text-gray-400">Loading layout...</div>
@@ -481,13 +499,13 @@ export default function TablesPage() {
       </div>
 
       {/* Bottom Zoom Bar */}
-      <div className="bg-gray-800 px-6 py-3 flex items-center justify-between">
+      <div className="flex items-center justify-between border-t border-white/[0.06] bg-secondary px-5 py-3 sm:px-7">
         <div className="text-white text-sm font-medium">{selectedFloor}</div>
 
         <div className="flex items-center gap-4">
           <button
             onClick={handleZoomOut}
-            className="p-2 hover:bg-gray-700 rounded-lg transition-colors"
+            className="rounded-xl p-2 text-white/75 transition-colors hover:bg-white/10 hover:text-white"
             title="Zoom Out"
           >
             <ZoomOut className="w-5 h-5 text-white" />
@@ -500,16 +518,16 @@ export default function TablesPage() {
               max="200"
               value={zoom * 100}
               onChange={(e) => setZoom(parseInt(e.target.value) / 100)}
-              className="w-32 h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer slider"
+              className="h-2 w-32 cursor-pointer appearance-none rounded-lg bg-white/20 slider"
               style={{
-                background: `linear-gradient(to right, #F97316 0%, #F97316 ${
+                background: `linear-gradient(to right, #B9653E 0%, #B9653E ${
                   ((zoom - 0.5) / 1.5) * 100
-                }%, #4B5563 ${((zoom - 0.5) / 1.5) * 100}%, #4B5563 100%)`,
+                }%, #69766F ${((zoom - 0.5) / 1.5) * 100}%, #69766F 100%)`,
               }}
             />
             <button
               onClick={handleResetZoom}
-              className="text-white text-sm font-medium hover:text-primary transition-colors min-w-[3rem] text-center"
+              className="min-w-[3rem] text-center text-sm font-medium text-white transition-colors hover:text-[#e9b38e]"
             >
               {Math.round(zoom * 100)}%
             </button>
@@ -517,14 +535,14 @@ export default function TablesPage() {
 
           <button
             onClick={handleZoomIn}
-            className="p-2 hover:bg-gray-700 rounded-lg transition-colors"
+            className="rounded-xl p-2 text-white/75 transition-colors hover:bg-white/10 hover:text-white"
             title="Zoom In"
           >
             <ZoomIn className="w-5 h-5 text-white" />
           </button>
         </div>
 
-        <div className="text-gray-400 text-xs">
+        <div className="hidden text-[11px] text-white/55 xl:block">
           {isEditMode
             ? snapToGrid
               ? "Snap to Grid aktif • Drag untuk memindahkan"
@@ -581,9 +599,54 @@ export default function TablesPage() {
         <TableDetailsModal table={selectedTable} onClose={() => setSelectedTable(null)} />
       )}
 
+      {isAddFloorOpen && (
+        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#16231f]/45 p-4 backdrop-blur-sm animate-fadeIn">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="add-floor-title"
+            className="w-full max-w-md rounded-3xl border border-white/70 bg-white p-6 shadow-[0_28px_90px_-28px_rgba(20,35,30,0.45)] animate-scaleIn"
+          >
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">Denah ruang</p>
+            <h2 id="add-floor-title" className="mt-1 text-xl font-semibold tracking-tight text-gray-900">Tambahkan lantai</h2>
+            <p className="mt-2 text-sm text-gray-500">Buat area baru untuk mengatur meja restoran.</p>
+            <label className="mt-5 block text-sm font-medium text-gray-700">
+              Nama lantai
+              <Input
+                autoFocus
+                value={newFloorName}
+                onChange={(event) => setNewFloorName(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" && newFloorName.trim()) confirmAddFloor();
+                }}
+                placeholder="Contoh: Lantai 2"
+                className="mt-2"
+              />
+            </label>
+            <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <Button variant="outline" onClick={() => setIsAddFloorOpen(false)} className="h-11">
+                Batal
+              </Button>
+              <Button onClick={confirmAddFloor} disabled={!newFloorName.trim()} className="h-11">
+                Tambahkan
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <ConfirmDialog
+        isOpen={floorToDelete !== null}
+        title="Hapus lantai?"
+        description={floorToDelete ? `Semua meja dan elemen di lantai "${floorToDelete}" akan ikut dihapus.` : ""}
+        confirmLabel="Hapus lantai"
+        onConfirm={confirmDeleteFloor}
+        onClose={() => setFloorToDelete(null)}
+      />
+
       {/* Toast Notification */}
       {showToast && (
-        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-6 py-3 rounded-lg shadow-xl z-50 animate-fade-in">
+        <div className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2 animate-fade-in rounded-2xl border border-white/10 bg-secondary px-5 py-3 text-sm font-medium text-white shadow-xl">
           {toastMessage}
         </div>
       )}
