@@ -50,7 +50,7 @@ export function EditElementPanel({ element, onUpdate, onDelete, onClose }: EditE
 
   return (
     <>
-    <div className="fixed right-24 top-1/2 z-40 w-80 -translate-y-1/2 rounded-2xl border border-[#e7e1d8] bg-white shadow-[0_18px_48px_-30px_rgba(27,44,36,0.6)]">
+    <div className="fixed left-[5.5rem] right-4 top-1/2 z-40 w-auto -translate-y-1/2 rounded-2xl border border-[#e7e1d8] bg-white shadow-[0_18px_48px_-30px_rgba(27,44,36,0.6)] sm:left-auto sm:right-24 sm:w-80">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[#eee9e2] p-4">
         <h3 className="font-semibold tracking-tight text-gray-900">Edit {getElementTypeName()}</h3>

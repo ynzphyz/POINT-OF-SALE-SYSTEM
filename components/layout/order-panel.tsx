@@ -250,7 +250,7 @@ export function OrderPanel({
 
   return (
     <>
-      <div className="fixed right-0 top-0 z-20 flex h-screen w-[480px] flex-col border-l border-[#e4dfd6] bg-white shadow-[-12px_0_35px_-28px_rgba(30,40,33,0.45)]">
+      <div className="relative z-20 flex h-[min(70vh,600px)] min-h-[420px] w-full flex-col border-t border-[#e4dfd6] bg-white shadow-[0_-12px_35px_-28px_rgba(30,40,33,0.35)] xl:fixed xl:right-0 xl:top-0 xl:h-screen xl:w-[480px] xl:border-l xl:border-t-0 xl:shadow-[-12px_0_35px_-28px_rgba(30,40,33,0.45)]">
         {/* Header */}
         <div className="border-b border-[#eee9e2] bg-[#faf9f6] p-4">
           <div className="flex items-center justify-between mb-3">

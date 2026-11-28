@@ -499,10 +499,10 @@ export default function TablesPage() {
       </div>
 
       {/* Bottom Zoom Bar */}
-      <div className="flex items-center justify-between border-t border-white/[0.06] bg-secondary px-5 py-3 sm:px-7">
-        <div className="text-white text-sm font-medium">{selectedFloor}</div>
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 border-t border-white/[0.06] bg-secondary px-3 py-3 sm:px-5">
+        <div className="shrink-0 text-sm font-medium text-white">{selectedFloor}</div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-1 sm:gap-4">
           <button
             onClick={handleZoomOut}
             className="rounded-xl p-2 text-white/75 transition-colors hover:bg-white/10 hover:text-white"
@@ -511,14 +511,14 @@ export default function TablesPage() {
             <ZoomOut className="w-5 h-5 text-white" />
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1 sm:gap-3">
             <input
               type="range"
               min="50"
               max="200"
               value={zoom * 100}
               onChange={(e) => setZoom(parseInt(e.target.value) / 100)}
-              className="h-2 w-32 cursor-pointer appearance-none rounded-lg bg-white/20 slider"
+              className="slider h-2 w-12 cursor-pointer appearance-none rounded-lg bg-white/20 sm:w-32"
               style={{
                 background: `linear-gradient(to right, #B9653E 0%, #B9653E ${
                   ((zoom - 0.5) / 1.5) * 100

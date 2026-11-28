@@ -206,12 +206,12 @@ export default function HomePage() {
   }
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="flex min-h-screen flex-col bg-background xl:flex-row">
       {/* Main Content */}
-      <div className="mr-[480px] flex-1 bg-background">
+      <div className="mr-0 min-w-0 flex-1 bg-background xl:mr-[480px]">
         {/* Top Bar */}
-        <div className="border-b border-[#e7e1d8] bg-white px-6 py-4">
-          <div className="flex items-center justify-between">
+        <div className="border-b border-[#e7e1d8] bg-white px-4 py-4 sm:px-6">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
                 Restaurant POS
@@ -221,7 +221,7 @@ export default function HomePage() {
               </h1>
             </div>
             
-            <div className="flex-1 max-w-md mx-8">
+            <div className="mx-0 w-full max-w-none flex-1 lg:mx-8 lg:max-w-md">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                 <Input
@@ -234,7 +234,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center justify-between gap-4 lg:justify-end">
               <div className="hidden items-center gap-2 text-xs font-medium text-success sm:flex">
                 <Wifi className="h-4 w-4" />
                 Online
@@ -252,7 +252,7 @@ export default function HomePage() {
         </div>
 
         {/* Category Tabs */}
-        <div className="border-b border-[#e7e1d8] bg-white px-6 py-3">
+        <div className="border-b border-[#e7e1d8] bg-white px-4 py-3 sm:px-6">
           <div className="flex gap-2 overflow-x-auto scrollbar-hide">
             {CATEGORIES.map((category) => (
               <button
@@ -272,8 +272,8 @@ export default function HomePage() {
         </div>
 
         {/* Menu Grid */}
-        <div className="p-5">
-          <div className="grid grid-cols-3 gap-4">
+        <div className="p-4 sm:p-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
             {filteredItems.map((item) => (
               <button
                 key={item.id}
